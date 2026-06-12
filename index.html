@@ -1,0 +1,1337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>HINAR | Headquarters of the Indonesian National Army</title>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Share+Tech+Mono&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --red: #CC0001; --gold: #D4A017; --white: #fff;
+      --dark: #0a0a0a; --mid: #141414; --charcoal: #1c1c1c;
+      --steel: #777; --sand: #E8DDB5;
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--dark); color: var(--sand); font-family: 'Source Sans 3', sans-serif; font-weight: 300; line-height: 1.6; }
+    body::before {
+      content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.06) 2px, rgba(0,0,0,0.06) 4px);
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 900;
+      background: rgba(8,8,8,0.97); border-bottom: 2px solid var(--red);
+      backdrop-filter: blur(10px);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 2.5rem; height: 64px;
+    }
+    .nav-brand { font-family: 'Oswald', sans-serif; font-size: 1.5rem; font-weight: 700; letter-spacing: 0.25em; color: var(--gold); text-decoration: none; text-transform: uppercase; }
+    .nav-brand em { color: var(--red); font-style: normal; }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { font-family: 'Share Tech Mono', monospace; font-size: 0.74rem; letter-spacing: 0.14em; color: var(--steel); text-decoration: none; text-transform: uppercase; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-cta { font-family: 'Share Tech Mono', monospace; font-size: 0.74rem; letter-spacing: 0.14em; text-transform: uppercase; background: var(--red); color: #fff; border: none; padding: 0.5rem 1.4rem; cursor: pointer; text-decoration: none; transition: background 0.2s; }
+    .nav-cta:hover { background: #a50001; }
+
+    /* ── HERO ── */
+    .hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 80px 2.5rem 5rem; position: relative; overflow: hidden; }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        linear-gradient(160deg, rgba(8,8,8,0.93) 40%, rgba(160,0,0,0.18) 100%),
+        repeating-linear-gradient(45deg, rgba(200,0,0,0.03) 0px, rgba(200,0,0,0.03) 10px, transparent 10px, transparent 20px),
+        repeating-linear-gradient(-45deg, rgba(212,160,23,0.025) 0px, rgba(212,160,23,0.025) 10px, transparent 10px, transparent 20px);
+    }
+    .hero-bg::after {
+      content: ''; position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 500px 350px at 90% 10%, rgba(204,0,1,0.18) 0%, transparent 70%),
+        radial-gradient(ellipse 350px 500px at 5% 80%, rgba(212,160,23,0.08) 0%, transparent 70%);
+      animation: bgpulse 12s ease-in-out infinite alternate;
+    }
+    @keyframes bgpulse { from { opacity: 0.6; } to { opacity: 1; } }
+    .hero-content { position: relative; max-width: 960px; }
+    .hero-flag { display: flex; margin-bottom: 2rem; width: 56px; box-shadow: 0 2px 12px rgba(0,0,0,0.5); }
+    .flag-r { width: 28px; height: 18px; background: var(--red); }
+    .flag-w { width: 28px; height: 18px; background: #fff; }
+    .hero-eyebrow { font-family: 'Share Tech Mono', monospace; font-size: 0.74rem; letter-spacing: 0.32em; color: var(--gold); text-transform: uppercase; margin-bottom: 1rem; opacity: 0.8; }
+    .hero-eyebrow span { display: inline-block; width: 26px; height: 1px; background: var(--gold); vertical-align: middle; margin-right: 0.8rem; }
+    .hero-title { font-family: 'Oswald', sans-serif; font-size: clamp(5rem, 14vw, 10rem); font-weight: 700; line-height: 0.86; text-transform: uppercase; letter-spacing: 0.07em; color: var(--gold); text-shadow: 0 0 80px rgba(212,160,23,0.25); margin-bottom: 0.6rem; }
+    .hero-full { font-family: 'Oswald', sans-serif; font-size: clamp(0.8rem, 1.8vw, 1rem); font-weight: 400; letter-spacing: 0.24em; color: var(--steel); text-transform: uppercase; margin-bottom: 1.2rem; }
+    .hero-desc { max-width: 560px; font-size: 0.95rem; color: var(--sand); opacity: 0.6; margin-bottom: 1.4rem; line-height: 1.75; }
+    .hero-motto { font-family: 'Oswald', sans-serif; font-size: clamp(1rem, 2.2vw, 1.3rem); font-weight: 400; letter-spacing: 0.18em; color: var(--white); text-transform: uppercase; margin-bottom: 2.8rem; border-left: 3px solid var(--red); padding-left: 1rem; }
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .hero-stats { position: absolute; bottom: 3rem; left: 2.5rem; right: 2.5rem; display: flex; gap: 3rem; border-top: 1px solid rgba(212,160,23,0.2); padding-top: 1.5rem; flex-wrap: wrap; }
+    .stat .num { font-family: 'Oswald', sans-serif; font-size: 2rem; font-weight: 700; color: var(--gold); display: block; line-height: 1; }
+    .stat .lbl { font-family: 'Share Tech Mono', monospace; font-size: 0.62rem; letter-spacing: 0.18em; color: var(--steel); text-transform: uppercase; }
+
+    /* ── BUTTONS ── */
+    .btn-primary { font-family: 'Oswald', sans-serif; font-size: 0.88rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; background: var(--red); color: #fff; border: 2px solid var(--red); padding: 0.85rem 2.2rem; cursor: pointer; text-decoration: none; display: inline-block; transition: all 0.2s; }
+    .btn-primary:hover { background: transparent; color: var(--red); }
+    .btn-outline { font-family: 'Oswald', sans-serif; font-size: 0.88rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; background: transparent; color: var(--gold); border: 2px solid rgba(212,160,23,0.45); padding: 0.85rem 2.2rem; cursor: pointer; text-decoration: none; display: inline-block; transition: all 0.2s; }
+    .btn-outline:hover { border-color: var(--gold); color: #fff; }
+
+    /* ── SECTIONS ── */
+    section { padding: 6rem 2.5rem; }
+    .section-label { font-family: 'Share Tech Mono', monospace; font-size: 0.68rem; letter-spacing: 0.32em; color: var(--red); text-transform: uppercase; margin-bottom: 0.5rem; }
+    .section-title { font-family: 'Oswald', sans-serif; font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 700; text-transform: uppercase; color: var(--white); line-height: 1.05; margin-bottom: 2rem; }
+    .section-title .g { color: var(--gold); }
+    .inner { max-width: 1100px; margin: 0 auto; }
+
+    /* ── ABOUT ── */
+    .about { background: var(--mid); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+    .about-body { font-size: 0.96rem; color: var(--sand); opacity: 0.7; line-height: 1.85; }
+    .about-body p + p { margin-top: 1.1em; }
+    .values { list-style: none; margin-top: 0.5rem; }
+    .values li { display: flex; align-items: flex-start; gap: 1rem; padding: 0.9rem 0; border-bottom: 1px solid rgba(212,160,23,0.12); font-size: 0.92rem; }
+    .values li:last-child { border-bottom: none; }
+    .values .tag { font-family: 'Share Tech Mono', monospace; font-size: 0.68rem; color: var(--gold); background: rgba(212,160,23,0.07); border: 1px solid rgba(212,160,23,0.2); padding: 0.2rem 0.45rem; flex-shrink: 0; margin-top: 0.1rem; }
+    .values strong { color: var(--white); }
+    .values span { color: var(--steel); font-size: 0.84rem; display: block; margin-top: 0.1rem; }
+
+    /* ── RULES ── */
+    .rules { background: var(--dark); }
+    .rules-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 1px; background: rgba(212,160,23,0.08); border: 1px solid rgba(212,160,23,0.08); margin-top: 0.5rem; }
+    .rule-card { background: var(--dark); padding: 1.6rem; transition: background 0.2s; }
+    .rule-card:hover { background: var(--charcoal); }
+    .rule-num { font-family: 'Share Tech Mono', monospace; font-size: 0.62rem; letter-spacing: 0.2em; color: var(--red); margin-bottom: 0.45rem; }
+    .rule-title { font-family: 'Oswald', sans-serif; font-size: 1rem; font-weight: 600; color: var(--white); text-transform: uppercase; margin-bottom: 0.6rem; }
+    .rule-body { font-size: 0.83rem; color: var(--steel); line-height: 1.75; list-style: none; }
+    .rule-body li::before { content: '▸ '; color: var(--gold); }
+    .rule-body li + li { margin-top: 0.15rem; }
+
+    /* ── CHAIN OF COMMAND ── */
+    .coc { background: var(--mid); }
+    .coc-list { margin-top: 1rem; display: flex; flex-direction: column; gap: 1px; }
+    .coc-tier { background: var(--charcoal); border: 1px solid rgba(212,160,23,0.1); padding: 1.1rem 1.5rem; display: grid; grid-template-columns: 2.4rem 1fr; gap: 1rem; align-items: center; transition: border-color 0.2s; }
+    .coc-tier:hover { border-color: rgba(212,160,23,0.3); }
+    .coc-tier.top { border-color: rgba(212,160,23,0.35); background: rgba(212,160,23,0.05); }
+    .coc-tier.redl { border-left: 3px solid var(--red); }
+    .tier-icon { font-size: 1.3rem; text-align: center; }
+    .tier-title { font-family: 'Oswald', sans-serif; font-size: 0.82rem; font-weight: 600; color: var(--gold); text-transform: uppercase; letter-spacing: 0.1em; }
+    .tier-name { font-family: 'Share Tech Mono', monospace; font-size: 0.76rem; color: var(--white); margin-top: 0.08rem; }
+    .tier-sub { font-size: 0.76rem; color: var(--steel); margin-top: 0.08rem; }
+    .coc-div { font-family: 'Share Tech Mono', monospace; font-size: 0.63rem; letter-spacing: 0.25em; color: var(--red); text-transform: uppercase; padding: 0.7rem 1.5rem; background: rgba(204,0,1,0.05); border: 1px solid rgba(204,0,1,0.18); margin-top: 0.4rem; }
+
+    /* ── DIVISIONS ── */
+    .divs { background: var(--dark); }
+    .divs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 1px; background: rgba(204,0,1,0.08); border: 1px solid rgba(204,0,1,0.08); margin-top: 0.5rem; }
+    .div-card { background: var(--dark); padding: 1.4rem; transition: background 0.2s; position: relative; }
+    .div-card:hover { background: var(--charcoal); }
+    .div-label { font-family: 'Share Tech Mono', monospace; font-size: 0.6rem; letter-spacing: 0.2em; color: var(--red); text-transform: uppercase; margin-bottom: 0.35rem; }
+    .div-name { font-family: 'Oswald', sans-serif; font-size: 1rem; font-weight: 600; color: var(--white); text-transform: uppercase; }
+    .div-commander { font-size: 0.76rem; color: var(--steel); margin-top: 0.3rem; }
+    .badge { position: absolute; top: 1rem; right: 1rem; font-family: 'Share Tech Mono', monospace; font-size: 0.58rem; padding: 0.18rem 0.45rem; border: 1px solid; letter-spacing: 0.1em; }
+    .badge.a { color: #5aad6a; border-color: #5aad6a; }
+    .badge.i { color: var(--gold); border-color: var(--gold); }
+
+    /* ── OPERATIONS ── */
+    .ops { background: var(--mid); }
+    .ops-list { margin-top: 1rem; display: flex; flex-direction: column; gap: 1px; }
+    .op-row { background: rgba(14,14,14,0.7); border: 1px solid rgba(212,160,23,0.1); padding: 1.4rem 1.8rem; display: grid; grid-template-columns: 3.5rem 1fr auto; gap: 1.5rem; align-items: center; transition: border-color 0.2s; }
+    .op-row:hover { border-color: rgba(212,160,23,0.28); }
+    .op-num { font-family: 'Oswald', sans-serif; font-size: 1.9rem; font-weight: 700; color: rgba(212,160,23,0.18); line-height: 1; }
+    .op-name { font-family: 'Oswald', sans-serif; font-size: 1.1rem; font-weight: 600; color: var(--white); text-transform: uppercase; letter-spacing: 0.05em; }
+    .op-desc { font-size: 0.84rem; color: var(--steel); margin-top: 0.15rem; }
+    .op-status { font-family: 'Share Tech Mono', monospace; font-size: 0.67rem; letter-spacing: 0.15em; text-transform: uppercase; padding: 0.28rem 0.65rem; border: 1px solid; white-space: nowrap; }
+    .op-status.active { color: #5aad6a; border-color: #5aad6a; }
+    .op-status.planned { color: var(--gold); border-color: var(--gold); }
+    .op-status.closed { color: var(--steel); border-color: var(--steel); opacity: 0.45; }
+
+    /* ── FOOTER ── */
+    footer { background: #060606; border-top: 2px solid var(--red); padding: 2.2rem 2.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .footer-brand { font-family: 'Oswald', sans-serif; font-size: 1.2rem; font-weight: 700; letter-spacing: 0.22em; color: var(--gold); text-transform: uppercase; }
+    .footer-motto { font-family: 'Share Tech Mono', monospace; font-size: 0.7rem; color: rgba(136,136,136,0.5); letter-spacing: 0.1em; font-style: italic; margin-top: 0.2rem; }
+    .footer-links { display: flex; gap: 1.5rem; }
+    .footer-links a { font-family: 'Share Tech Mono', monospace; font-size: 0.68rem; color: var(--steel); text-decoration: none; letter-spacing: 0.1em; text-transform: uppercase; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--gold); }
+    .footer-note { font-family: 'Share Tech Mono', monospace; font-size: 0.62rem; color: rgba(136,136,136,0.3); letter-spacing: 0.1em; }
+
+    /* ══════════════════════════════════════
+       ENLIST MODAL / OVERLAY
+    ══════════════════════════════════════ */
+    .modal-overlay {
+      position: fixed; inset: 0; z-index: 9999;
+      background: rgba(0,0,0,0.92);
+      display: none; align-items: flex-start; justify-content: center;
+      overflow-y: auto; padding: 2rem 1rem;
+    }
+    .modal-overlay.open { display: flex; }
+
+    .modal {
+      background: var(--mid);
+      border: 1px solid rgba(212,160,23,0.2);
+      border-top: 3px solid var(--red);
+      width: 100%; max-width: 780px;
+      margin: auto;
+      position: relative;
+      animation: slideIn 0.3s ease;
+    }
+    @keyframes slideIn { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+    .modal-close {
+      position: absolute; top: 1rem; right: 1rem;
+      font-family: 'Share Tech Mono', monospace; font-size: 0.7rem;
+      letter-spacing: 0.15em; color: var(--steel); text-transform: uppercase;
+      background: none; border: 1px solid rgba(119,119,119,0.3); padding: 0.3rem 0.7rem;
+      cursor: pointer; transition: all 0.2s;
+    }
+    .modal-close:hover { color: var(--red); border-color: var(--red); }
+
+    .modal-header {
+      background: var(--dark); padding: 2.5rem 2.5rem 2rem;
+      text-align: center; border-bottom: 1px solid rgba(212,160,23,0.1);
+    }
+    .modal-flag { display: flex; margin: 0 auto 1.2rem; width: 48px; }
+    .modal-flag .r { width: 24px; height: 16px; background: var(--red); }
+    .modal-flag .w { width: 24px; height: 16px; background: #fff; }
+    .modal-eyebrow { font-family: 'Share Tech Mono', monospace; font-size: 0.66rem; letter-spacing: 0.3em; color: var(--red); text-transform: uppercase; margin-bottom: 0.6rem; }
+    .modal-title { font-family: 'Oswald', sans-serif; font-size: clamp(2rem, 6vw, 3.5rem); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--white); line-height: 1; margin-bottom: 0.3rem; }
+    .modal-title span { color: var(--gold); }
+    .modal-sub { font-family: 'Share Tech Mono', monospace; font-size: 0.7rem; color: var(--steel); letter-spacing: 0.14em; margin-top: 0.5rem; }
+
+    .modal-body { padding: 2rem 2.5rem; }
+
+    /* Steps inside modal */
+    .m-steps { display: flex; flex-direction: column; gap: 1px; margin-bottom: 2rem; }
+    .m-step {
+      background: var(--charcoal); border: 1px solid rgba(212,160,23,0.08);
+      padding: 1.2rem 1.4rem; display: grid;
+      grid-template-columns: 3rem 1fr auto;
+      gap: 1rem; align-items: center; transition: border-color 0.2s;
+    }
+    .m-step:hover { border-color: rgba(212,160,23,0.25); }
+    .m-step.complete { border-left: 3px solid #5aad6a; }
+    .m-n { font-family: 'Oswald', sans-serif; font-size: 1.8rem; font-weight: 700; color: rgba(212,160,23,0.2); line-height: 1; }
+    .m-step-title { font-family: 'Oswald', sans-serif; font-size: 0.95rem; font-weight: 600; color: var(--white); text-transform: uppercase; letter-spacing: 0.05em; }
+    .m-step-desc { font-size: 0.8rem; color: var(--steel); margin-top: 0.15rem; line-height: 1.5; }
+    .m-btn {
+      font-family: 'Share Tech Mono', monospace; font-size: 0.65rem;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 0.35rem 0.8rem; border: 1px solid;
+      text-decoration: none; display: inline-block; transition: all 0.2s; white-space: nowrap;
+    }
+    .m-btn.red { color: #fff; background: var(--red); border-color: var(--red); }
+    .m-btn.red:hover { background: transparent; color: var(--red); }
+    .m-btn.gold { color: var(--gold); border-color: rgba(212,160,23,0.35); }
+    .m-btn.gold:hover { border-color: var(--gold); color: #fff; }
+    .m-btn.muted { color: var(--steel); border-color: rgba(119,119,119,0.25); cursor: default; font-size: 0.6rem; }
+
+    /* Requirements inside modal */
+    .m-req-title { font-family: 'Oswald', sans-serif; font-size: 1rem; font-weight: 600; color: var(--white); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1rem; }
+    .m-req-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: rgba(204,0,1,0.08); border: 1px solid rgba(204,0,1,0.08); margin-bottom: 2rem; }
+    .m-req-card { background: var(--dark); padding: 1.2rem; }
+    .m-req-card-title { font-family: 'Oswald', sans-serif; font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.6rem; }
+    .m-req-card-title.g { color: #5aad6a; }
+    .m-req-card-title.r { color: var(--red); }
+    .m-req-list { list-style: none; font-size: 0.8rem; color: var(--steel); line-height: 1.75; }
+    .m-req-list li.y::before { content: '✓ '; color: #5aad6a; }
+    .m-req-list li.n::before { content: '✗ '; color: var(--red); }
+
+    .modal-cta {
+      background: linear-gradient(135deg, rgba(204,0,1,0.1) 0%, rgba(212,160,23,0.05) 100%);
+      border: 1px solid rgba(204,0,1,0.25);
+      padding: 1.8rem; text-align: center;
+    }
+    .modal-cta h3 { font-family: 'Oswald', sans-serif; font-size: 1.3rem; font-weight: 700; color: var(--white); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.4rem; }
+    .modal-cta p { font-size: 0.82rem; color: var(--steel); margin-bottom: 1.2rem; }
+    .modal-cta-btns { display: flex; gap: 0.8rem; justify-content: center; flex-wrap: wrap; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 0 1.2rem; }
+      .nav-links { display: none; }
+      section { padding: 4rem 1.2rem; }
+      .hero { padding: 80px 1.2rem 10rem; }
+      .hero-stats { left: 1.2rem; right: 1.2rem; gap: 1.5rem; bottom: 2rem; }
+      .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .op-row { grid-template-columns: 3rem 1fr; }
+      .op-status { display: none; }
+      .modal-body { padding: 1.5rem 1.2rem; }
+      .modal-header { padding: 2rem 1.2rem 1.5rem; }
+      .m-step { grid-template-columns: 2.5rem 1fr; grid-template-rows: auto auto; }
+      .m-step .m-btn { grid-column: 2; margin-top: 0.5rem; }
+      .m-btn { display: inline-block; font-size: 0.6rem; padding: 0.3rem 0.6rem; }
+      .m-req-grid { grid-template-columns: 1fr; }
+      footer { flex-direction: column; text-align: center; }
+      .footer-links { justify-content: center; }
+    }
+    @media (prefers-reduced-motion: reduce) { .hero-bg::after { animation: none; } @keyframes slideIn { from { opacity: 1; } } }
+  </style>
+</head>
+<body>
+
+<!-- ══ ENLIST MODAL ══ -->
+<div class="modal-overlay" id="enlistModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeEnlist()">✕ Close</button>
+
+    <div class="modal-header">
+      <div class="modal-flag"><div class="r"></div><div class="w"></div></div>
+      <p class="modal-eyebrow">// Pendaftaran · Official Enlistment Portal</p>
+      <h2 class="modal-title"><span>Enlist</span> in HINAR</h2>
+      <p class="modal-sub">Headquarters of the Indonesian National Army · Roblox &nbsp;·&nbsp; "Discipline is our breath, honor is our pride."</p>
+    </div>
+
+    <div class="modal-body">
+
+      <!-- Steps -->
+      <div class="m-steps">
+        <div class="m-step">
+          <div class="m-n">01</div>
+          <div>
+            <p class="m-step-title">Join the Roblox Group</p>
+            <p class="m-step-desc">Find HINAR on Roblox and click Join Group — your first official step.</p>
+          </div>
+          <a href="https://www.roblox.com/groups" target="_blank" class="m-btn red">Roblox →</a>
+        </div>
+        <div class="m-step">
+          <div class="m-n">02</div>
+          <div>
+            <p class="m-step-title">Join the Official Discord</p>
+            <p class="m-step-desc">Our Discord is HQ. All ops, training, and announcements are here.</p>
+          </div>
+          <a href="https://discord.gg/5GsRSYY22V" target="_blank" class="m-btn red">Discord →</a>
+        </div>
+        <div class="m-step">
+          <div class="m-n">03</div>
+          <div>
+            <p class="m-step-title">Read the Rules</p>
+            <p class="m-step-desc">Go to #rules in Discord and read everything carefully. Required for all members.</p>
+          </div>
+          <a href="https://discord.com/channels/1479492260159815801/1479492261069717583" target="_blank" class="m-btn gold">#rules →</a>
+        </div>
+        <div class="m-step">
+          <div class="m-n">04</div>
+          <div>
+            <p class="m-step-title">Attend Basic Training</p>
+            <p class="m-step-desc">Watch #announcements for training sessions. Attend in-game on Roblox.</p>
+          </div>
+          <a href="https://discord.com/channels/1479492260159815801/1479492261288087836" target="_blank" class="m-btn gold">#announce →</a>
+        </div>
+        <div class="m-step complete">
+          <div class="m-n">05</div>
+          <div>
+            <p class="m-step-title">Receive Your Rank</p>
+            <p class="m-step-desc">Pass training, get promoted. You are now an official soldier of HINAR.</p>
+          </div>
+          <span class="m-btn muted">After Training</span>
+        </div>
+      </div>
+
+      <!-- Requirements -->
+      <p class="m-req-title">// Who Can Join</p>
+      <div class="m-req-grid">
+        <div class="m-req-card">
+          <p class="m-req-card-title g">✓ You Must</p>
+          <ul class="m-req-list">
+            <li class="y">Have an active Roblox account</li>
+            <li class="y">Join our Discord server</li>
+            <li class="y">Follow all community rules</li>
+            <li class="y">Show discipline and respect</li>
+            <li class="y">Attend scheduled training</li>
+            <li class="y">Wear the correct uniform on duty</li>
+          </ul>
+        </div>
+        <div class="m-req-card">
+          <p class="m-req-card-title r">✗ You Must Not</p>
+          <ul class="m-req-list">
+            <li class="n">Use exploits or cheats</li>
+            <li class="n">Random kill (RDM) members</li>
+            <li class="n">Claim a fake rank</li>
+            <li class="n">Leak community secrets</li>
+            <li class="n">Disrespect superiors</li>
+            <li class="n">Abuse power at any rank</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- CTA -->
+      <div class="modal-cta">
+        <h3>Ready to Serve?</h3>
+        <p>Start your enlistment now — join the Roblox group and hop into Discord.</p>
+        <div class="modal-cta-btns">
+          <a href="https://www.roblox.com/groups" target="_blank" class="btn-primary">Join Roblox Group</a>
+          <a href="https://discord.gg/5GsRSYY22V" target="_blank" class="btn-outline">Join Discord</a>
+        </div>
+      </div>
+
+    </div><!-- /modal-body -->
+  </div><!-- /modal -->
+</div><!-- /overlay -->
+
+<!-- ══ NAV ══ -->
+<nav>
+  <a href="#" class="nav-brand">HI<em>N</em>AR</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#" onclick="openPage('rulesPage'); return false;">Rules</a></li>
+    <li><a href="#" onclick="openPage('commandPage'); return false;">Command</a></li>
+    <li><a href="#divisions">Divisions</a></li>
+    <li><a href="#ops">Operations</a></li>
+    <li><a href="#" onclick="openPage('divisionsPage'); return false;">Division Info</a></li>
+    <li><a href="#" onclick="openPage('ranksPage'); return false;">Ranks</a></li>
+    <li><a href="#" onclick="openPage('historyPage'); return false;">History</a></li>
+    <li><a href="#" onclick="openPage('faqPage'); return false;">FAQ</a></li>
+    <li><a href="#" onclick="openPage('trainingPage'); return false;">Training</a></li>
+    <li><a href="#" onclick="openPage('contactPage'); return false;">Contact</a></li>
+  </ul>
+  <a href="#" onclick="openEnlist(); return false;" class="nav-cta">Enlist Now</a>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-flag"><div class="flag-r"></div><div class="flag-w"></div></div>
+    <p class="hero-eyebrow"><span></span>TNI AD &nbsp;·&nbsp; MABES ROBLOX &nbsp;·&nbsp; New Era</p>
+    <h1 class="hero-title">HINAR</h1>
+    <p class="hero-full">Headquarters of the Indonesian National Army</p>
+    <p class="hero-desc">Official Indonesian Military Community on Roblox — featuring realistic divisions, rank progression, operations, trainings, military roleplay, and the upcoming TNI SIM project.</p>
+    <p class="hero-motto">"Discipline is our breath, honor is our pride."</p>
+    <div class="hero-actions">
+      <a href="#" onclick="openEnlist(); return false;" class="btn-primary">Bergabung / Enlist</a>
+      <a href="https://discord.gg/5GsRSYY22V" target="_blank" class="btn-outline">Join Discord</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><span class="num">71+</span><span class="lbl">Members</span></div>
+    <div class="stat"><span class="num">7</span><span class="lbl">Command Tiers</span></div>
+    <div class="stat"><span class="num">8</span><span class="lbl">Divisions</span></div>
+    <div class="stat"><span class="num">Active</span><span class="lbl">Status</span></div>
+  </div>
+</section>
+
+<!-- ══ ABOUT ══ -->
+<section class="about" id="about">
+  <div class="inner">
+    <div class="about-grid">
+      <div>
+        <p class="section-label">// Tentang Kami · About Us</p>
+        <h2 class="section-title">Built on <span class="g">Indonesian</span> Military Tradition</h2>
+        <div class="about-body">
+          <p>HINAR (Headquarters of the Indonesian National Army) is Roblox's premier Indonesian military roleplay group. Modelled on the real TNI, we operate with authentic ranks, divisions, and command structure.</p>
+          <p>We conduct realistic training operations, joint exercises between divisions, and defend our bases through organised chain of command. Whether you're a fresh recruit or an experienced commander, there's a place for you.</p>
+          <p>Join an active, professional community built for strategy, loyalty, and honour — with the upcoming TNI SIM project bringing an even deeper simulation experience.</p>
+        </div>
+      </div>
+      <div>
+        <p class="section-label">// Nilai Inti · Core Values</p>
+        <ul class="values">
+          <li><span class="tag">DSP</span><div><strong>Discipline</strong><span>Follow orders, respect rank, and uphold the code at all times.</span></div></li>
+          <li><span class="tag">HON</span><div><strong>Honour</strong><span>Conduct yourself with respect on and off the battlefield.</span></div></li>
+          <li><span class="tag">LYL</span><div><strong>Loyalty</strong><span>Stand by your regiment and your fellow soldiers.</span></div></li>
+          <li><span class="tag">SKL</span><div><strong>Skill</strong><span>Train hard, improve constantly, earn your rank through performance.</span></div></li>
+          <li><span class="tag">ACT</span><div><strong>Activity</strong><span>Active participation in operations and training is essential.</span></div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ RULES ══ -->
+<section class="rules" id="rules">
+  <div class="inner">
+    <p class="section-label">// Peraturan · Rules of the Indonesian Army (TNI AD)</p>
+    <h2 class="section-title">Community <span class="g">Rules</span></h2>
+    <div class="rules-grid">
+      <div class="rule-card"><p class="rule-num">RULE 01</p><p class="rule-title">Discipline &amp; Attitude</p><ul class="rule-body"><li>Be disciplined, polite, and respectful toward superiors and members.</li><li>Rude, toxic, or insulting language is prohibited.</li><li>Maintain the community's reputation inside and outside the game.</li></ul></div>
+      <div class="rule-card"><p class="rule-num">RULE 02</p><p class="rule-title">Uniform &amp; Identity</p><ul class="rule-body"><li>Wear the proper uniform for your division/rank while on duty.</li><li>Unauthorized or inappropriate accessories are prohibited.</li></ul></div>
+      <div class="rule-card"><p class="rule-num">RULE 03</p><p class="rule-title">Use of Weapons &amp; Vehicles</p><ul class="rule-body"><li>Random killing (RDM) or careless weapon usage is strictly prohibited.</li><li>Weapons only during training, superior orders, or emergencies.</li></ul></div>
+      <div class="rule-card"><p class="rule-num">RULE 04</p><p class="rule-title">Strict Prohibitions</p><ul class="rule-body"><li>Abuse of power</li><li>Team killing</li><li>Cheating / exploiting</li><li>Leaking community secrets</li><li>Claiming fake ranks</li></ul></div>
+      <div class="rule-card"><p class="rule-num">RULE 07</p><p class="rule-title">Rank System</p><ul class="rule-body"><li>Promotions based on discipline, activity, skill &amp; loyalty.</li><li>Ranks cannot be requested — earned through performance only.</li></ul></div>
+      <div class="rule-card"><p class="rule-num">RULE 08</p><p class="rule-title">Punishments / Sanctions</p><ul class="rule-body"><li>Warning</li><li>Additional training punishment</li><li>Rank demotion</li><li>Removal from community (Kick/Ban)</li></ul></div>
+      <div class="rule-card"><p class="rule-num">RULE 09</p><p class="rule-title">Communication</p><ul class="rule-body"><li>Use clear and formal communication while on duty.</li><li>Respect all members equally without discrimination.</li></ul></div>
+      <div class="rule-card"><p class="rule-num">RULE 10</p><p class="rule-title">Closing</p><ul class="rule-body"><li>All members must read and follow these rules.</li><li>Rules may change according to community needs.</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ COC ══ -->
+<section class="coc" id="coc">
+  <div class="inner" style="max-width:900px">
+    <p class="section-label">// HANIR / MABES TNI</p>
+    <h2 class="section-title">Chain of <span class="g">Command</span></h2>
+    <div class="coc-list">
+      <div class="coc-tier top"><div class="tier-icon">👑</div><div><p class="tier-title">1. Founder / Panglima Tertinggi</p><p class="tier-name">@Akari-Aien IT,M.Si,M.Pdi.TELKOM</p></div></div>
+      <div class="coc-tier top"><div class="tier-icon">🏅</div><div><p class="tier-title">2. Wakil Panglima / Chief Vice General of Army</p><p class="tier-name">@COA || Luxx S.Pd. Gr.</p></div></div>
+      <div class="coc-div">🇮🇩 &nbsp; Presiden Indonesia &amp; Wakil Presiden / President of Indonesia</div>
+      <div class="coc-tier redl"><div class="tier-icon">🇮🇩</div><div><p class="tier-title">President [ R1 ]</p><p class="tier-name">@R1 || NWWFxPSG1</p></div></div>
+      <div class="coc-tier redl"><div class="tier-icon">🇮🇩</div><div><p class="tier-title">Vice President [ R2 ]</p><p class="tier-name">@Riz</p></div></div>
+      <div class="coc-div">🏛 &nbsp; 3. MABES TNI</div>
+      <div class="coc-tier"><div class="tier-icon">🏛</div><div><p class="tier-title">Menteri Pertahanan (Ministry of Defence)</p><p class="tier-name">@MoD || DeathCoz</p></div></div>
+      <div class="coc-tier"><div class="tier-icon">🏛</div><div><p class="tier-title">Kepala Staff Angkatan Darat (KASAD)</p><p class="tier-name">@「KASAD」Mufat1911</p></div></div>
+      <div class="coc-tier"><div class="tier-icon">🏛</div><div><p class="tier-title">Wakil Kepala Staff Angkatan Darat</p><p class="tier-name">@MoD || DeathCoz</p></div></div>
+      <div class="coc-tier"><div class="tier-icon">🏛</div><div><p class="tier-title">Management Staff Server / Security</p><p class="tier-name">@COA || Luxx S.Pd. Gr.</p></div></div>
+      <div class="coc-div">🛡 &nbsp; 4. Jenderal Inspektur TNI</div>
+      <div class="coc-tier"><div class="tier-icon">🛡</div><div><p class="tier-title">IRJEN TNI</p><p class="tier-name">@Akari-Aien IT,M.Si,M.Pdi.TELKOM</p></div></div>
+      <div class="coc-div">📋 &nbsp; 6. Kepala Staff Moderator / Leader Moderation</div>
+      <div class="coc-tier"><div class="tier-icon">📋</div><div><p class="tier-title">Moderation Staff</p><p class="tier-name">@MoD || DeathCoz</p></div></div>
+      <div class="coc-div">🚨 &nbsp; 7. Kepala Badan Keamanan Negara [HANIR]</div>
+      <div class="coc-tier"><div class="tier-icon">🚨</div><div><p class="tier-title">Kepala Keamanan Negara</p><p class="tier-name">@Akari-Aien IT,M.Si,M.Pdi.TELKOM</p></div></div>
+      <div class="coc-tier"><div class="tier-icon">🚨</div><div><p class="tier-title">Kepala Keamanan Komunitas serta Server</p><p class="tier-name">@COA || Luxx S.Pd. Gr.</p></div></div>
+      <div class="coc-tier"><div class="tier-icon">🚨</div><div><p class="tier-title">Kepala Badan Pasukan Siaga Darurat</p><p class="tier-sub">N/A — Incoming</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ DIVISIONS ══ -->
+<section class="divs" id="divisions">
+  <div class="inner">
+    <p class="section-label">// 5. Divisi / Division</p>
+    <h2 class="section-title">Army <span class="g">Divisions</span></h2>
+    <div class="divs-grid">
+      <div class="div-card"><span class="badge a">Active</span><p class="div-label">Special Forces</p><p class="div-name">KOPASSUS</p><p class="div-commander">Panglima: @Marczzz</p></div>
+      <div class="div-card"><span class="badge a">Active</span><p class="div-label">Training Command</p><p class="div-name">KODIKLAT</p><p class="div-commander">Panglima: @PANGKODIKLAT || SULTHAN, SIK, SE</p></div>
+      <div class="div-card"><span class="badge a">Active</span><p class="div-label">Strategic Reserve</p><p class="div-name">KOSTRAD</p><p class="div-commander">Panglima: @Akari-Aien IT,M.Si,M.Pdi.TELKOM</p></div>
+      <div class="div-card"><span class="badge a">Active</span><p class="div-label">Military Police</p><p class="div-name">POLISI MILITER</p><p class="div-commander">Komandan: @[DANPUSPOMAD] Slow, spd.</p></div>
+      <div class="div-card"><span class="badge i">Incoming</span><p class="div-label">Navy</p><p class="div-name">ANGKATAN LAUT</p><p class="div-commander">Komandan: N/A</p></div>
+      <div class="div-card"><span class="badge i">Incoming</span><p class="div-label">Air Forces</p><p class="div-name">ANGKATAN UDARA</p><p class="div-commander">Komandan: N/A</p></div>
+      <div class="div-card"><span class="badge i">Incoming</span><p class="div-label">Secret Army</p><p class="div-name">PASUKAN RAHASIA TNI</p><p class="div-commander">Komandan: N/A</p></div>
+      <div class="div-card"><span class="badge a">Active</span><p class="div-label">Unit Division</p><p class="div-name">KOMANDAN UNIT DIVISI</p><p class="div-commander">@Akari-Aien · @COA || Luxx S.Pd. Gr.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ OPERATIONS ══ -->
+<section class="ops" id="ops">
+  <div class="inner">
+    <p class="section-label">// Operasi · Operations</p>
+    <h2 class="section-title">Active <span class="g">Operations</span></h2>
+    <div class="ops-list">
+      <div class="op-row"><div class="op-num">01</div><div><p class="op-name">Basic Training — Open Intake</p><p class="op-desc">New recruit processing and basic training — all new members welcome</p></div><span class="op-status active">Active</span></div>
+      <div class="op-row"><div class="op-num">02</div><div><p class="op-name">KOPASSUS Selection Exercise</p><p class="op-desc">Special forces assessment drill — invitation only for qualifying members</p></div><span class="op-status active">Active</span></div>
+      <div class="op-row"><div class="op-num">03</div><div><p class="op-name">Operation Nusantara</p><p class="op-desc">Joint base defence operation — all active divisions participating</p></div><span class="op-status planned">Planned</span></div>
+      <div class="op-row"><div class="op-num">04</div><div><p class="op-name">TNI SIM Project — Phase 1</p><p class="op-desc">Development of the upcoming TNI simulation experience on Roblox</p></div><span class="op-status planned">Planned</span></div>
+      <div class="op-row"><div class="op-num">05</div><div><p class="op-name">Officer Training — Batch 3</p><p class="op-desc">Command assessment for NCO candidates seeking officer promotion</p></div><span class="op-status planned">Planned</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ TNI SIM PROJECT TEASER ══ -->
+<section style="background:var(--dark);padding:5rem 2.5rem;border-top:1px solid rgba(212,160,23,0.1);position:relative;overflow:hidden;">
+  <div style="position:absolute;inset:0;background:radial-gradient(ellipse 700px 400px at 70% 50%,rgba(204,0,1,0.08) 0%,transparent 70%);pointer-events:none;"></div>
+  <div class="inner" style="position:relative;">
+    <p class="section-label">// Proyek Unggulan · Flagship Project</p>
+    <h2 class="section-title">TNI SIM <span class="g">Project</span></h2>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;">
+      <div>
+        <p style="font-size:0.96rem;color:var(--sand);opacity:0.7;line-height:1.85;margin-bottom:1.2rem;">The TNI SIM Project is HINAR's most ambitious undertaking — a full military simulation experience built on Roblox. Designed to bring authentic Indonesian Army roleplay to a new level with realistic bases, vehicles, weapons, and command systems.</p>
+        <p style="font-size:0.96rem;color:var(--sand);opacity:0.7;line-height:1.85;margin-bottom:1.8rem;">Members who are active now will be among the first to access the sim when it launches. Your rank and division carry over directly into the simulation.</p>
+        <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+          <a href="https://discord.gg/5GsRSYY22V" target="_blank" class="btn-primary">Follow on Discord</a>
+          <a href="#" onclick="openEnlist();return false;" class="btn-outline">Enlist Now</a>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:1px;">
+        <div style="background:var(--charcoal);border:1px solid rgba(212,160,23,0.1);padding:1.2rem 1.5rem;display:flex;gap:1.2rem;align-items:flex-start;">
+          <span style="font-size:1.4rem;flex-shrink:0;">🗺️</span>
+          <div><p style="font-family:'Oswald',sans-serif;font-size:0.9rem;font-weight:600;color:var(--white);text-transform:uppercase;letter-spacing:0.05em;">Realistic Bases</p><p style="font-size:0.8rem;color:var(--steel);margin-top:0.2rem;line-height:1.55;">Authentic TNI base layouts with command centres, barracks, and training grounds.</p></div>
+        </div>
+        <div style="background:var(--charcoal);border:1px solid rgba(212,160,23,0.1);padding:1.2rem 1.5rem;display:flex;gap:1.2rem;align-items:flex-start;">
+          <span style="font-size:1.4rem;flex-shrink:0;">⚔️</span>
+          <div><p style="font-family:'Oswald',sans-serif;font-size:0.9rem;font-weight:600;color:var(--white);text-transform:uppercase;letter-spacing:0.05em;">Live Operations</p><p style="font-size:0.8rem;color:var(--steel);margin-top:0.2rem;line-height:1.55;">Real-time joint operations between all divisions on a single server.</p></div>
+        </div>
+        <div style="background:var(--charcoal);border:1px solid rgba(212,160,23,0.1);padding:1.2rem 1.5rem;display:flex;gap:1.2rem;align-items:flex-start;">
+          <span style="font-size:1.4rem;flex-shrink:0;">🎖️</span>
+          <div><p style="font-family:'Oswald',sans-serif;font-size:0.9rem;font-weight:600;color:var(--white);text-transform:uppercase;letter-spacing:0.05em;">Rank Integration</p><p style="font-size:0.8rem;color:var(--steel);margin-top:0.2rem;line-height:1.55;">Your earned rank and division carry over directly into the simulation.</p></div>
+        </div>
+        <div style="background:var(--charcoal);border:1px solid rgba(212,160,23,0.1);padding:1.2rem 1.5rem;display:flex;gap:1.2rem;align-items:flex-start;">
+          <span style="font-size:1.4rem;flex-shrink:0;">🚁</span>
+          <div><p style="font-family:'Oswald',sans-serif;font-size:0.9rem;font-weight:600;color:var(--white);text-transform:uppercase;letter-spacing:0.05em;">Vehicles &amp; Equipment</p><p style="font-size:0.8rem;color:var(--steel);margin-top:0.2rem;line-height:1.55;">Military vehicles, aircraft, and authentic Indonesian Army equipment.</p></div>
+        </div>
+        <div style="background:rgba(212,160,23,0.05);border:1px solid rgba(212,160,23,0.25);padding:0.9rem 1.5rem;text-align:center;">
+          <p style="font-family:'Share Tech Mono',monospace;font-size:0.65rem;letter-spacing:0.2em;color:var(--gold);text-transform:uppercase;">Phase 1 — In Development</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ ACHIEVEMENTS / MEDALS ══ -->
+<section style="background:var(--mid);padding:5rem 2.5rem;">
+  <div class="inner">
+    <p class="section-label">// Penghargaan · Awards & Medals</p>
+    <h2 class="section-title">Medals &amp; <span class="g">Achievements</span></h2>
+    <p style="font-size:0.9rem;color:var(--steel);line-height:1.75;max-width:640px;margin-bottom:2.5rem;">HINAR recognises outstanding service through an official medals system. Medals are awarded by command and displayed on your Discord profile. They cannot be requested — only earned.</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1px;background:rgba(212,160,23,0.07);border:1px solid rgba(212,160,23,0.07);">
+      <div style="background:var(--mid);padding:1.5rem;transition:background 0.2s;" onmouseover="this.style.background='var(--charcoal)'" onmouseout="this.style.background='var(--mid)'">
+        <div style="font-size:2rem;margin-bottom:0.6rem;">🥇</div>
+        <p style="font-family:'Oswald',sans-serif;font-size:0.95rem;font-weight:600;color:var(--gold);text-transform:uppercase;margin-bottom:0.3rem;">Bintang Kehormatan</p>
+        <p style="font-family:'Share Tech Mono',monospace;font-size:0.6rem;color:var(--red);letter-spacing:0.15em;margin-bottom:0.5rem;">Star of Honour</p>
+        <p style="font-size:0.8rem;color:var(--steel);line-height:1.6;">Awarded to members who demonstrate exceptional dedication and service to HINAR over an extended period.</p>
+      </div>
+      <div style="background:var(--mid);padding:1.5rem;transition:background 0.2s;" onmouseover="this.style.background='var(--charcoal)'" onmouseout="this.style.background='var(--mid)'">
+        <div style="font-size:2rem;margin-bottom:0.6rem;">⚔️</div>
+        <p style="font-family:'Oswald',sans-serif;font-size:0.95rem;font-weight:600;color:var(--gold);text-transform:uppercase;margin-bottom:0.3rem;">Medali Tempur</p>
+        <p style="font-family:'Share Tech Mono',monospace;font-size:0.6rem;color:var(--red);letter-spacing:0.15em;margin-bottom:0.5rem;">Combat Medal</p>
+        <p style="font-size:0.8rem;color:var(--steel);line-height:1.6;">For bravery and outstanding performance during official operations and joint exercises.</p>
+      </div>
+      <div style="background:var(--mid);padding:1.5rem;transition:background 0.2s;" onmouseover="this.style.background='var(--charcoal)'" onmouseout="this.style.background='var(--mid)'">
+        <div style="font-size:2rem;margin-bottom:0.6rem;">🎓</div>
+        <p style="font-family:'Oswald',sans-serif;font-size:0.95rem;font-weight:600;color:var(--gold);text-transform:uppercase;margin-bottom:0.3rem;">Medali Pendidikan</p>
+        <p style="font-family:'Share Tech Mono',monospace;font-size:0.6rem;color:var(--red);letter-spacing:0.15em;margin-bottom:0.5rem;">Education Medal</p>
+        <p style="font-size:0.8rem;color:var(--steel);line-height:1.6;">Granted upon successful completion of Officer Candidate School or advanced training programs.</p>
+      </div>
+      <div style="background:var(--mid);padding:1.5rem;transition:background 0.2s;" onmouseover="this.style.background='var(--charcoal)'" onmouseout="this.style.background='var(--mid)'">
+        <div style="font-size:2rem;margin-bottom:0.6rem;">🛡️</div>
+        <p style="font-family:'Oswald',sans-serif;font-size:0.95rem;font-weight:600;color:var(--gold);text-transform:uppercase;margin-bottom:0.3rem;">Medali Kesetiaan</p>
+        <p style="font-family:'Share Tech Mono',monospace;font-size:0.6rem;color:var(--red);letter-spacing:0.15em;margin-bottom:0.5rem;">Loyalty Medal</p>
+        <p style="font-size:0.8rem;color:var(--steel);line-height:1.6;">For members who have served HINAR continuously for a significant length of time without violations.</p>
+      </div>
+      <div style="background:var(--mid);padding:1.5rem;transition:background 0.2s;" onmouseover="this.style.background='var(--charcoal)'" onmouseout="this.style.background='var(--mid)'">
+        <div style="font-size:2rem;margin-bottom:0.6rem;">📋</div>
+        <p style="font-family:'Oswald',sans-serif;font-size:0.95rem;font-weight:600;color:var(--gold);text-transform:uppercase;margin-bottom:0.3rem;">Medali Kepemimpinan</p>
+        <p style="font-family:'Share Tech Mono',monospace;font-size:0.6rem;color:var(--red);letter-spacing:0.15em;margin-bottom:0.5rem;">Leadership Medal</p>
+        <p style="font-size:0.8rem;color:var(--steel);line-height:1.6;">For officers who lead their units with distinction and inspire those under their command.</p>
+      </div>
+      <div style="background:var(--mid);padding:1.5rem;transition:background 0.2s;" onmouseover="this.style.background='var(--charcoal)'" onmouseout="this.style.background='var(--mid)'">
+        <div style="font-size:2rem;margin-bottom:0.6rem;">🌟</div>
+        <p style="font-family:'Oswald',sans-serif;font-size:0.95rem;font-weight:600;color:var(--gold);text-transform:uppercase;margin-bottom:0.3rem;">Medali Rekrutan Terbaik</p>
+        <p style="font-family:'Share Tech Mono',monospace;font-size:0.6rem;color:var(--red);letter-spacing:0.15em;margin-bottom:0.5rem;">Best Recruit Medal</p>
+        <p style="font-size:0.8rem;color:var(--steel);line-height:1.6;">Awarded to the top-performing recruit of each Basic Training batch by KODIKLAT command.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div>
+    <p class="footer-brand">HINAR</p>
+    <p class="footer-motto">"Discipline is our breath, honor is our pride."</p>
+  </div>
+  <div class="footer-links">
+    <a href="https://discord.gg/5GsRSYY22V" target="_blank">Discord</a>
+    <a href="https://www.roblox.com/groups" target="_blank">Roblox</a>
+    <a href="#" onclick="openPage('rulesPage'); return false;">Rules</a>
+    <a href="#" onclick="openPage('commandPage'); return false;">Command</a>
+    <a href="#" onclick="openPage('divisionsPage'); return false;">Division Info</a>
+    <a href="#" onclick="openPage('ranksPage'); return false;">Ranks</a>
+    <a href="#" onclick="openPage('historyPage'); return false;">History</a>
+    <a href="#" onclick="openPage('faqPage'); return false;">FAQ</a>
+    <a href="#" onclick="openPage('trainingPage'); return false;">Training</a>
+    <a href="#" onclick="openPage('contactPage'); return false;">Contact</a>
+    <a href="#" onclick="openEnlist(); return false;">Enlist</a>
+  </div>
+  <div style="text-align:right">
+    <p class="footer-note">Headquarters of the Indonesian National Army</p>
+    <p class="footer-note" style="margin-top:0.3rem">TNI AD · MABES ROBLOX · New Era</p>
+  </div>
+</footer>
+
+<script>
+  function openEnlist() {
+    document.getElementById('enlistModal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeEnlist() {
+    document.getElementById('enlistModal').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  // Close on clicking outside the modal box
+  document.getElementById('enlistModal').addEventListener('click', function(e) {
+    if (e.target === this) closeEnlist();
+  });
+  // Close on Escape key
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') closeEnlist();
+  });
+</script>
+
+<!-- ══════════════════════════════════════
+     NEW INFO PAGES (overlay style, same as enlist modal)
+══════════════════════════════════════ -->
+<style>
+  /* shared page overlay */
+  .info-overlay {
+    position: fixed; inset: 0; z-index: 9990;
+    background: rgba(0,0,0,0.95);
+    display: none; overflow-y: auto;
+  }
+  .info-overlay.open { display: block; }
+  .info-page {
+    max-width: 900px; margin: 80px auto 4rem; padding: 0 1.5rem;
+  }
+  .info-page-header {
+    border-bottom: 2px solid var(--red);
+    padding: 2.5rem 0 1.5rem;
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem;
+  }
+  .info-page-header h2 {
+    font-family: 'Oswald', sans-serif; font-size: clamp(2rem,6vw,3.5rem);
+    font-weight: 700; text-transform: uppercase; color: var(--gold); line-height: 1;
+  }
+  .info-page-header p {
+    font-family: 'Share Tech Mono', monospace; font-size: 0.68rem;
+    letter-spacing: 0.25em; color: var(--red); text-transform: uppercase; margin-top: 0.4rem;
+  }
+  .info-close {
+    font-family: 'Share Tech Mono', monospace; font-size: 0.7rem;
+    letter-spacing: 0.15em; color: var(--steel); text-transform: uppercase;
+    background: none; border: 1px solid rgba(119,119,119,0.3); padding: 0.3rem 0.8rem;
+    cursor: pointer; transition: all 0.2s; flex-shrink: 0; margin-top: 0.3rem;
+  }
+  .info-close:hover { color: var(--red); border-color: var(--red); }
+
+  /* division cards in info page */
+  .ip-div-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(260px,1fr));
+    gap: 1px; background: rgba(204,0,1,0.08); border: 1px solid rgba(204,0,1,0.08);
+    margin-top: 2rem;
+  }
+  .ip-div-card { background: var(--dark); padding: 1.6rem; }
+  .ip-div-tag { font-family: 'Share Tech Mono', monospace; font-size: 0.6rem;
+    letter-spacing: 0.2em; color: var(--red); text-transform: uppercase; margin-bottom: 0.3rem; }
+  .ip-div-name { font-family: 'Oswald', sans-serif; font-size: 1.15rem; font-weight: 700;
+    color: var(--white); text-transform: uppercase; margin-bottom: 0.5rem; }
+  .ip-div-desc { font-size: 0.84rem; color: var(--steel); line-height: 1.7; }
+  .ip-div-status { display: inline-block; font-family: 'Share Tech Mono', monospace;
+    font-size: 0.58rem; padding: 0.18rem 0.5rem; border: 1px solid;
+    letter-spacing: 0.1em; margin-top: 0.8rem; }
+  .ip-div-status.a { color: #5aad6a; border-color: #5aad6a; }
+  .ip-div-status.i { color: var(--gold); border-color: var(--gold); }
+
+  /* ranks table */
+  .ip-section-label {
+    font-family: 'Share Tech Mono', monospace; font-size: 0.65rem;
+    letter-spacing: 0.28em; color: var(--red); text-transform: uppercase;
+    margin: 2.5rem 0 0.8rem;
+  }
+  .ip-section-title {
+    font-family: 'Oswald', sans-serif; font-size: 1.3rem; font-weight: 700;
+    color: var(--white); text-transform: uppercase; margin-bottom: 1rem;
+  }
+  .ip-rank-table { width: 100%; border-collapse: collapse; }
+  .ip-rank-table th {
+    font-family: 'Share Tech Mono', monospace; font-size: 0.62rem; letter-spacing: 0.18em;
+    color: var(--gold); text-transform: uppercase; text-align: left;
+    padding: 0.6rem 1rem; border-bottom: 1px solid rgba(212,160,23,0.25);
+    background: rgba(212,160,23,0.04);
+  }
+  .ip-rank-table td {
+    font-size: 0.84rem; color: var(--sand); padding: 0.65rem 1rem;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+  .ip-rank-table tr:last-child td { border-bottom: none; }
+  .ip-rank-table td:first-child { color: var(--steel); font-family: 'Share Tech Mono', monospace; font-size: 0.72rem; }
+
+  /* contact cards */
+  .ip-contact-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(240px,1fr));
+    gap: 1px; background: rgba(212,160,23,0.06); border: 1px solid rgba(212,160,23,0.06);
+    margin-top: 2rem;
+  }
+  .ip-contact-card { background: var(--dark); padding: 1.6rem; }
+  .ip-contact-role { font-family: 'Share Tech Mono', monospace; font-size: 0.6rem;
+    letter-spacing: 0.2em; color: var(--red); text-transform: uppercase; margin-bottom: 0.4rem; }
+  .ip-contact-name { font-family: 'Oswald', sans-serif; font-size: 1rem; font-weight: 600;
+    color: var(--white); text-transform: uppercase; margin-bottom: 0.2rem; }
+  .ip-contact-handle { font-family: 'Share Tech Mono', monospace; font-size: 0.76rem; color: var(--gold); }
+  .ip-contact-note { font-size: 0.78rem; color: var(--steel); margin-top: 0.5rem; line-height: 1.55; }
+  .ip-link-row { display: flex; gap: 1rem; margin-top: 2rem; flex-wrap: wrap; }
+  .ip-link-btn {
+    font-family: 'Oswald', sans-serif; font-size: 0.85rem; font-weight: 600;
+    letter-spacing: 0.15em; text-transform: uppercase; padding: 0.75rem 1.8rem;
+    text-decoration: none; display: inline-block; transition: all 0.2s;
+  }
+  .ip-link-btn.red { background: var(--red); color: #fff; border: 2px solid var(--red); }
+  .ip-link-btn.red:hover { background: transparent; color: var(--red); }
+  .ip-link-btn.gold { background: transparent; color: var(--gold); border: 2px solid rgba(212,160,23,0.4); }
+  .ip-link-btn.gold:hover { border-color: var(--gold); color: #fff; }
+  .ip-note-box {
+    background: rgba(204,0,1,0.07); border: 1px solid rgba(204,0,1,0.2);
+    padding: 1.2rem 1.5rem; margin-top: 2rem;
+    font-size: 0.84rem; color: var(--steel); line-height: 1.7;
+  }
+  .ip-note-box strong { color: var(--white); }
+</style>
+
+<!-- ── PAGE: HISTORY ── -->
+<div class="info-overlay" id="historyPage">
+  <div class="info-page" style="max-width:860px;">
+    <div class="info-page-header">
+      <div>
+        <p>// Sejarah · Origin &amp; Lore</p>
+        <h2>History of HINAR</h2>
+      </div>
+      <button class="info-close" onclick="closePage('historyPage')">✕ Close</button>
+    </div>
+
+    <p style="font-size:0.9rem;color:var(--steel);line-height:1.75;margin-top:1.5rem;max-width:700px;">
+      The full story of how HINAR was founded, how it grew, and what it stands for today.
+    </p>
+
+    <!-- Timeline -->
+    <div style="margin-top:2rem;display:flex;flex-direction:column;gap:0;">
+
+      <div style="display:grid;grid-template-columns:80px 1fr;gap:1.5rem;padding:1.5rem 0;border-bottom:1px solid rgba(255,255,255,0.06);">
+        <div style="text-align:right;">
+          <p style="font-family:'Share Tech Mono',monospace;font-size:0.65rem;letter-spacing:0.15em;color:var(--red);text-transform:uppercase;">FOUNDING</p>
+          <p style="font-family:'Oswald',sans-serif;font-size:1.4rem;font-weight:700;color:rgba(212,160,23,0.25);line-height:1;">ERA 01</p>
+        </div>
+        <div>
+          <p style="font-family:'Oswald',sans-serif;font-size:1.1rem;font-weight:600;color:var(--white);text-transform:uppercase;margin-bottom:0.5rem;">The Birth of HINAR</p>
+          <p style="font-size:0.87rem;color:var(--steel);line-height:1.75;">HINAR was founded by <span style="color:var(--gold);">@Akari-Aien</span> with a single vision — to create the most authentic and disciplined Indonesian military community on Roblox. Starting with just a handful of committed members, the group was built from the ground up with real TNI structure as its blueprint. The name HINAR — Headquarters of the Indonesian National Army — was chosen to reflect that ambition.</p>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:80px 1fr;gap:1.5rem;padding:1.5rem 0;border-bottom:1px solid rgba(255,255,255,0.06);">
+        <div style="text-align:right;">
+          <p style="font-family:'Share Tech Mono',monospace;font-size:0.65rem;letter-spacing:0.15em;color:var(--red);text-transform:uppercase;">GROWTH</p>
+          <p style="font-family:'Oswald',sans-serif;font-size:1.4rem;font-weight:700;color:rgba(212,160,23,0.25);line-height:1;">ERA 02</p>
+        </div>
+        <div>
+          <p style="font-family:'Oswald',sans-serif;font-size:1.1rem;font-weight:600;color:var(--white);text-transform:uppercase;margin-bottom:0.5rem;">Building the Structure</p>
+          <p style="font-size:0.87rem;color:var(--steel);line-height:1.75;">As membership grew, the first formal divisions were established. KODIKLAT was created to handle training, ensuring every soldier who entered HINAR was prepared. KOSTRAD followed as the primary ground force. The Chain of Command was codified — every tier defined, every role assigned. By this era, HINAR had grown to dozens of active members across multiple divisions.</p>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:80px 1fr;gap:1.5rem;padding:1.5rem 0;border-bottom:1px solid rgba(255,255,255,0.06);">
+        <div style="text-align:right;">
+          <p style="font-family:'Share Tech Mono',monospace;font-size:0.65rem;letter-spacing:0.15em;color:var(--red);text-transform:uppercase;">ELITE</p>
+          <p style="font-family:'Oswald',sans-serif;font-size:1.4rem;font-weight:700;color:rgba(212,160,23,0.25);line-height:1;">ERA 03</p>
+        </div>
+        <div>
+          <p style="font-family:'Oswald',sans-serif;font-size:1.1rem;font-weight:600;color:var(--white);text-transform:uppercase;margin-bottom:0.5rem;">KOPASSUS &amp; Elite Forces</p>
+          <p style="font-size:0.87rem;color:var(--steel);line-height:1.75;">With a solid foundation in place, HINAR launched KOPASSUS — the special forces unit. Only the most proven soldiers were selected. This era also saw the establishment of POLISI MILITER to maintain discipline and order as the community grew larger. Standards were enforced strictly, and HINAR's reputation as a serious, professional group was firmly established.</p>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:80px 1fr;gap:1.5rem;padding:1.5rem 0;border-bottom:1px solid rgba(255,255,255,0.06);">
+        <div style="text-align:right;">
+          <p style="font-family:'Share Tech Mono',monospace;font-size:0.65rem;letter-spacing:0.15em;color:var(--red);text-transform:uppercase;">NOW</p>
+          <p style="font-family:'Oswald',sans-serif;font-size:1.4rem;font-weight:700;color:rgba(212,160,23,0.25);line-height:1;">ERA 04</p>
+        </div>
+        <div>
+          <p style="font-family:'Oswald',sans-serif;font-size:1.1rem;font-weight:600;color:var(--white);text-transform:uppercase;margin-bottom:0.5rem;">New Era — 71+ Members &amp; Beyond</p>
+          <p style="font-size:0.87rem;color:var(--steel);line-height:1.75;">Today HINAR stands at 71+ members and counting. The community runs regular operations, training batches, and is actively developing the TNI SIM Project — a full Roblox simulation that will take Indonesian military roleplay to new heights. Three more divisions (Angkatan Laut, Angkatan Udara, Pasukan Rahasia) are incoming. The New Era has begun.</p>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:80px 1fr;gap:1.5rem;padding:1.5rem 0;">
+        <div style="text-align:right;">
+          <p style="font-family:'Share Tech Mono',monospace;font-size:0.65rem;letter-spacing:0.15em;color:var(--red);text-transform:uppercase;">FUTURE</p>
+          <p style="font-family:'Oswald',sans-serif;font-size:1.4rem;font-weight:700;color:rgba(212,160,23,0.25);line-height:1;">ERA 05</p>
+        </div>
+        <div>
+          <p style="font-family:'Oswald',sans-serif;font-size:1.1rem;font-weight:600;color:var(--white);text-transform:uppercase;margin-bottom:0.5rem;">The TNI SIM Project &amp; Expansion</p>
+          <p style="font-size:0.87rem;color:var(--steel);line-height:1.75;">The next chapter is being written now. With the TNI SIM Project in development, HINAR aims to become the definitive Indonesian military simulation on Roblox — a full tri-service force with Navy, Air Force, and Army operating together. The strongest members of today will be the leaders of that era. Your story starts now.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="ip-link-row">
+      <a href="https://discord.gg/5GsRSYY22V" target="_blank" class="ip-link-btn red">Join Discord</a>
+      <a href="#" onclick="closePage('historyPage'); openEnlist(); return false;" class="ip-link-btn gold">Be Part of the Story</a>
+    </div>
+  </div>
+</div>
+
+<!-- ── PAGE: FAQ ── -->
+<div class="info-overlay" id="faqPage">
+  <div class="info-page" style="max-width:820px;">
+    <div class="info-page-header">
+      <div>
+        <p>// Pertanyaan Umum · Frequently Asked Questions</p>
+        <h2>FAQ</h2>
+      </div>
+      <button class="info-close" onclick="closePage('faqPage')">✕ Close</button>
+    </div>
+
+    <div style="margin-top:2rem;display:flex;flex-direction:column;gap:1px;">
+
+      <div style="background:var(--charcoal);border:1px solid rgba(212,160,23,0.1);padding:1.4rem 1.8rem;cursor:pointer;transition:border-color 0.2s;" onmouseover="this.style.borderColor='rgba(212,160,23,0.3)'" onmouseout="this.style.borderColor='rgba(212,160,23,0.1)'">
+        <p style="font-family:'Oswald',sans-serif;font-size:1rem;font-weight:600;color:var(--gold);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:0.5rem;">Q: How do I join HINAR?</p>
+        <p style="font-size:0.87rem;color:var(--steel);line-height:1.7;">Join the Roblox group and the Discord server, read all the rules, then attend the next Basic Training session run by KODIKLAT. After graduating you receive your first rank and can request a division assignment.</p>
+      </div>
+
+      <div style="background:var(--charcoal);border:1px solid rgba(212,160,23,0.1);padding:1.4rem 1.8rem;cursor:pointer;transition:border-color 0.2s;" onmouseover="this.style.borderColor='rgba(212,160,23,0.3)'" onmouseout="this.style.borderColor='rgba(212,160,23,0.1)'">
+        <p style="font-family:'Oswald',sans-serif;font-size:1rem;font-weight:600;color:var(--gold);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:0.5rem;">Q: How do I get promoted?</p>
+        <p style="font-size:0.87rem;color:var(--steel);line-height:1.7;">Promotions are never given on request. They are earned through consistent activity, discipline, respect for the chain of command, and strong performance in training and operations. Your divisional commander will promote you when they judge you are ready.</p>
+      </div>
+
+      <div style="background:var(--charcoal);border:1px solid rgba(212,160,23,0.1);padding:1.4rem 1.8rem;cursor:pointer;transition:border-color 0.2s;" onmouseover="this.style.borderColor='rgba(212,160,23,0.3)'" onmouseout="this.style.borderColor='rgba(212,160,23,0.1)'">
+        <p style="font-family:'Oswald',sans-serif;font-size:1rem;font-weight:600;color:var(--gold);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:0.5rem;">Q: Can I be in more than one division?</p>
+        <p style="font-size:0.87rem;color:var(--steel);line-height:1.7;">Generally no — each member is assigned to one primary division. However, exceptional members may be seconded to KOPASSUS or special operations on a temporary basis by command decision.</p>
+      </div>
+
+      <div style="background:var(--charcoal);border:1px solid rgba(212,160,23,0.1);padding:1.4rem 1.8rem;cursor:pointer;transition:border-color 0.2s;" onmouseover="this.style.borderColor='rgba(212,160,23,0.3)'" onmouseout="this.style.borderColor='rgba(212,160,23,0.1)'">
+        <p style="font-family:'Oswald',sans-serif;font-size:1rem;font-weight:600;color:var(--gold);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:0.5rem;">Q: How do I join KOPASSUS?</p>
+        <p style="font-size:0.87rem;color:var(--steel);line-height:1.7;">KOPASSUS is invitation only. You cannot apply. Commanders observe members across all divisions and extend invitations to those who consistently demonstrate exceptional skill, discipline, and loyalty. Focus on being the best soldier in your current division.</p>
+      </div>
+
+      <div style="background:var(--charcoal);border:1px solid rgba(212,160,23,0.1);padding:1.4rem 1.8rem;cursor:pointer;transition:border-color 0.2s;" onmouseover="this.style.borderColor='rgba(212,160,23,0.3)'" onmouseout="this.style.borderColor='rgba(212,160,23,0.1)'">
+        <p style="font-family:'Oswald',sans-serif;font-size:1rem;font-weight:600;color:var(--gold);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:0.5rem;">Q: What happens if I break the rules?</p>
+        <p style="font-size:0.87rem;color:var(--steel);line-height:1.7;">Depending on severity: a Warning, additional training punishment, rank demotion, or removal from the community (kick/ban). The Military Police (POMAD) handles investigations and reports violations to senior command for action.</p>
+      </div>
+
+      <div style="background:var(--charcoal);border:1px solid rgba(212,160,23,0.1);padding:1.4rem 1.8rem;cursor:pointer;transition:border-color 0.2s;" onmouseover="this.style.borderColor='rgba(212,160,23,0.3)'" onmouseout="this.style.borderColor='rgba(212,160,23,0.1)'">
+        <p style="font-family:'Oswald',sans-serif;font-size:1rem;font-weight:600;color:var(--gold);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:0.5rem;">Q: I've been inactive — will I lose my rank?</p>
+        <p style="font-size:0.87rem;color:var(--steel);line-height:1.7;">Extended inactivity without notice may result in a rank review. If you know you'll be away, inform your divisional commander in advance. Active members who return after leave in good standing are generally welcomed back.</p>
+      </div>
+
+      <div style="background:var(--charcoal);border:1px solid rgba(212,160,23,0.1);padding:1.4rem 1.8rem;cursor:pointer;transition:border-color 0.2s;" onmouseover="this.style.borderColor='rgba(212,160,23,0.3)'" onmouseout="this.style.borderColor='rgba(212,160,23,0.1)'">
+        <p style="font-family:'Oswald',sans-serif;font-size:1rem;font-weight:600;color:var(--gold);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:0.5rem;">Q: What is the TNI SIM Project?</p>
+        <p style="font-size:0.87rem;color:var(--steel);line-height:1.7;">It is HINAR's upcoming full simulation experience on Roblox — authentic bases, real-time joint operations, vehicle systems, and rank integration. It is currently in development (Phase 1). Follow the Discord for updates.</p>
+      </div>
+
+      <div style="background:var(--charcoal);border:1px solid rgba(212,160,23,0.1);padding:1.4rem 1.8rem;cursor:pointer;transition:border-color 0.2s;" onmouseover="this.style.borderColor='rgba(212,160,23,0.3)'" onmouseout="this.style.borderColor='rgba(212,160,23,0.1)'">
+        <p style="font-family:'Oswald',sans-serif;font-size:1rem;font-weight:600;color:var(--gold);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:0.5rem;">Q: How do I report a player for misconduct?</p>
+        <p style="font-size:0.87rem;color:var(--steel);line-height:1.7;">Report via the Discord server to the Military Police (POMAD) or a senior moderator. Include the offender's username, what happened, when it happened, and any evidence (screenshots/video). Do not take matters into your own hands.</p>
+      </div>
+
+    </div>
+
+    <div class="ip-link-row">
+      <a href="https://discord.gg/5GsRSYY22V" target="_blank" class="ip-link-btn red">Join Discord</a>
+      <a href="#" onclick="closePage('faqPage'); openEnlist(); return false;" class="ip-link-btn gold">Enlist Now</a>
+    </div>
+  </div>
+</div>
+
+<!-- ── PAGE: TRAINING GUIDE ── -->
+<div class="info-overlay" id="trainingPage">
+  <div class="info-page" style="max-width:860px;">
+    <div class="info-page-header">
+      <div>
+        <p>// Panduan Latihan · Training Guide</p>
+        <h2>Training Guide</h2>
+      </div>
+      <button class="info-close" onclick="closePage('trainingPage')">✕ Close</button>
+    </div>
+
+    <p style="font-size:0.9rem;color:var(--steel);line-height:1.75;margin-top:1.5rem;max-width:680px;">Everything you need to know about training in HINAR — from your first day as a recruit to becoming an officer.</p>
+
+    <!-- Basic Training -->
+    <p class="ip-section-label">// Latihan Dasar · Basic Training</p>
+    <p class="ip-section-title">Phase 1 — Basic Training (KODIKLAT)</p>
+    <div style="display:flex;flex-direction:column;gap:1px;margin-bottom:2rem;">
+      <div style="background:var(--charcoal);border-left:3px solid var(--red);padding:1.1rem 1.5rem;display:grid;grid-template-columns:2.5rem 1fr;gap:1rem;align-items:start;">
+        <p style="font-family:'Oswald',sans-serif;font-size:1.5rem;font-weight:700;color:rgba(212,160,23,0.2);line-height:1;">01</p>
+        <div><p style="font-family:'Oswald',sans-serif;font-size:0.95rem;font-weight:600;color:var(--white);text-transform:uppercase;margin-bottom:0.3rem;">Arrival &amp; Briefing</p><p style="font-size:0.83rem;color:var(--steel);line-height:1.65;">Report to the designated training base. Instructors will brief you on rules, conduct, and what to expect. Listen carefully — interrupting an instructor is a violation.</p></div>
+      </div>
+      <div style="background:var(--charcoal);border-left:3px solid var(--red);padding:1.1rem 1.5rem;display:grid;grid-template-columns:2.5rem 1fr;gap:1rem;align-items:start;">
+        <p style="font-family:'Oswald',sans-serif;font-size:1.5rem;font-weight:700;color:rgba(212,160,23,0.2);line-height:1;">02</p>
+        <div><p style="font-family:'Oswald',sans-serif;font-size:0.95rem;font-weight:600;color:var(--white);text-transform:uppercase;margin-bottom:0.3rem;">Formation Drills</p><p style="font-size:0.83rem;color:var(--steel);line-height:1.65;">Learn standard military formations — line, column, and wedge. You will be tested on moving in formation under instructor command without breaking rank.</p></div>
+      </div>
+      <div style="background:var(--charcoal);border-left:3px solid var(--red);padding:1.1rem 1.5rem;display:grid;grid-template-columns:2.5rem 1fr;gap:1rem;align-items:start;">
+        <p style="font-family:'Oswald',sans-serif;font-size:1.5rem;font-weight:700;color:rgba(212,160,23,0.2);line-height:1;">03</p>
+        <div><p style="font-family:'Oswald',sans-serif;font-size:0.95rem;font-weight:600;color:var(--white);text-transform:uppercase;margin-bottom:0.3rem;">Weapons Handling</p><p style="font-size:0.83rem;color:var(--steel);line-height:1.65;">Introduction to approved weapons. Covers safe handling, when you may and may not draw your weapon, and basic combat stances. Random weapon discharge = automatic fail.</p></div>
+      </div>
+      <div style="background:var(--charcoal);border-left:3px solid var(--red);padding:1.1rem 1.5rem;display:grid;grid-template-columns:2.5rem 1fr;gap:1rem;align-items:start;">
+        <p style="font-family:'Oswald',sans-serif;font-size:1.5rem;font-weight:700;color:rgba(212,160,23,0.2);line-height:1;">04</p>
+        <div><p style="font-family:'Oswald',sans-serif;font-size:0.95rem;font-weight:600;color:var(--white);text-transform:uppercase;margin-bottom:0.3rem;">Conduct &amp; Communication</p><p style="font-size:0.83rem;color:var(--steel);line-height:1.65;">How to address superiors, how to request permission to speak, proper in-game and Discord communication etiquette. Military formality is expected at all times during training.</p></div>
+      </div>
+      <div style="background:var(--charcoal);border-left:3px solid #5aad6a;padding:1.1rem 1.5rem;display:grid;grid-template-columns:2.5rem 1fr;gap:1rem;align-items:start;">
+        <p style="font-family:'Oswald',sans-serif;font-size:1.5rem;font-weight:700;color:rgba(90,173,106,0.3);line-height:1;">✓</p>
+        <div><p style="font-family:'Oswald',sans-serif;font-size:0.95rem;font-weight:600;color:#5aad6a;text-transform:uppercase;margin-bottom:0.3rem;">Graduation</p><p style="font-size:0.83rem;color:var(--steel);line-height:1.65;">Pass all phases and receive your first rank — Prajurit Dua. You are now an official soldier of HINAR and may request assignment to a division.</p></div>
+      </div>
+    </div>
+
+    <!-- Advanced -->
+    <p class="ip-section-label">// Latihan Lanjutan · Advanced Training</p>
+    <p class="ip-section-title">Phase 2 — NCO &amp; Officer Tracks</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(212,160,23,0.07);border:1px solid rgba(212,160,23,0.07);margin-bottom:2rem;">
+      <div style="background:var(--dark);padding:1.5rem;">
+        <p style="font-family:'Oswald',sans-serif;font-size:0.95rem;font-weight:600;color:var(--gold);text-transform:uppercase;margin-bottom:0.8rem;">NCO Development Course</p>
+        <ul style="list-style:none;font-size:0.83rem;color:var(--steel);line-height:1.8;">
+          <li style="padding:0.3rem 0;border-bottom:1px solid rgba(255,255,255,0.04);">▸ Squad leadership and command techniques</li>
+          <li style="padding:0.3rem 0;border-bottom:1px solid rgba(255,255,255,0.04);">▸ Tactical decision-making exercises</li>
+          <li style="padding:0.3rem 0;border-bottom:1px solid rgba(255,255,255,0.04);">▸ Managing soldiers under your command</li>
+          <li style="padding:0.3rem 0;border-bottom:1px solid rgba(255,255,255,0.04);">▸ Reporting procedures up the chain</li>
+          <li style="padding:0.3rem 0;">▸ Eligibility: Sersan rank and above</li>
+        </ul>
+      </div>
+      <div style="background:var(--dark);padding:1.5rem;">
+        <p style="font-family:'Oswald',sans-serif;font-size:0.95rem;font-weight:600;color:var(--gold);text-transform:uppercase;margin-bottom:0.8rem;">Officer Candidate School (OCS)</p>
+        <ul style="list-style:none;font-size:0.83rem;color:var(--steel);line-height:1.8;">
+          <li style="padding:0.3rem 0;border-bottom:1px solid rgba(255,255,255,0.04);">▸ Strategic command and operations planning</li>
+          <li style="padding:0.3rem 0;border-bottom:1px solid rgba(255,255,255,0.04);">▸ Division management and unit coordination</li>
+          <li style="padding:0.3rem 0;border-bottom:1px solid rgba(255,255,255,0.04);">▸ Rules enforcement and disciplinary procedures</li>
+          <li style="padding:0.3rem 0;border-bottom:1px solid rgba(255,255,255,0.04);">▸ Written assessment by senior command</li>
+          <li style="padding:0.3rem 0;">▸ Eligibility: Recommended by a Colonel+</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Tips -->
+    <p class="ip-section-label">// Tips Rekrut · Recruit Tips</p>
+    <p class="ip-section-title">How to Stand Out</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1px;background:rgba(204,0,1,0.07);border:1px solid rgba(204,0,1,0.07);">
+      <div style="background:var(--dark);padding:1.3rem;"><p style="font-size:1.5rem;margin-bottom:0.5rem;">🕐</p><p style="font-family:'Oswald',sans-serif;font-size:0.88rem;font-weight:600;color:var(--white);text-transform:uppercase;margin-bottom:0.3rem;">Be On Time</p><p style="font-size:0.78rem;color:var(--steel);line-height:1.6;">Arrive at training and operations before the scheduled time. Lateness is noticed.</p></div>
+      <div style="background:var(--dark);padding:1.3rem;"><p style="font-size:1.5rem;margin-bottom:0.5rem;">🤐</p><p style="font-family:'Oswald',sans-serif;font-size:0.88rem;font-weight:600;color:var(--white);text-transform:uppercase;margin-bottom:0.3rem;">Stay Quiet</p><p style="font-size:0.78rem;color:var(--steel);line-height:1.6;">Don't speak unless spoken to during training. Instructors notice who listens and who doesn't.</p></div>
+      <div style="background:var(--dark);padding:1.3rem;"><p style="font-size:1.5rem;margin-bottom:0.5rem;">✅</p><p style="font-family:'Oswald',sans-serif;font-size:0.88rem;font-weight:600;color:var(--white);text-transform:uppercase;margin-bottom:0.3rem;">Follow Orders</p><p style="font-size:0.78rem;color:var(--steel);line-height:1.6;">Execute commands immediately and correctly. Hesitation and questioning superiors are marks against you.</p></div>
+      <div style="background:var(--dark);padding:1.3rem;"><p style="font-size:1.5rem;margin-bottom:0.5rem;">👔</p><p style="font-family:'Oswald',sans-serif;font-size:0.88rem;font-weight:600;color:var(--white);text-transform:uppercase;margin-bottom:0.3rem;">Wear Your Uniform</p><p style="font-size:0.78rem;color:var(--steel);line-height:1.6;">Always wear the correct uniform on duty. Showing up out of uniform shows disrespect for the community.</p></div>
+      <div style="background:var(--dark);padding:1.3rem;"><p style="font-size:1.5rem;margin-bottom:0.5rem;">📣</p><p style="font-family:'Oswald',sans-serif;font-size:0.88rem;font-weight:600;color:var(--white);text-transform:uppercase;margin-bottom:0.3rem;">Stay Active</p><p style="font-size:0.78rem;color:var(--steel);line-height:1.6;">Log into Discord regularly, attend as many sessions as possible, and engage with your fellow soldiers.</p></div>
+      <div style="background:var(--dark);padding:1.3rem;"><p style="font-size:1.5rem;margin-bottom:0.5rem;">🚫</p><p style="font-family:'Oswald',sans-serif;font-size:0.88rem;font-weight:600;color:var(--white);text-transform:uppercase;margin-bottom:0.3rem;">Never Ask for Rank</p><p style="font-size:0.78rem;color:var(--steel);line-height:1.6;">Asking for a promotion is the fastest way to delay it. Let your actions speak — command is always watching.</p></div>
+    </div>
+
+    <div class="ip-link-row">
+      <a href="https://discord.gg/5GsRSYY22V" target="_blank" class="ip-link-btn red">Join Discord</a>
+      <a href="#" onclick="closePage('trainingPage'); openEnlist(); return false;" class="ip-link-btn gold">Enlist Now</a>
+    </div>
+  </div>
+</div>
+
+
+<div class="info-overlay" id="rulesPage">
+  <div class="info-page">
+    <div class="info-page-header">
+      <div>
+        <p>// Peraturan · Community Rules</p>
+        <h2>Rules</h2>
+      </div>
+      <button class="info-close" onclick="closePage('rulesPage')">✕ Close</button>
+    </div>
+
+    <p style="font-size:0.9rem;color:var(--steel);line-height:1.75;margin-top:1.5rem;max-width:680px;">
+      All members of HINAR are required to read and follow these rules at all times — in-game and in Discord. Ignorance is not an excuse.
+    </p>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:1px;background:rgba(212,160,23,0.08);border:1px solid rgba(212,160,23,0.08);margin-top:1.5rem;">
+      <div class="rule-card"><p class="rule-num">RULE 01</p><p class="rule-title">Discipline &amp; Attitude</p><ul class="rule-body"><li>Be disciplined, polite, and respectful toward superiors and members.</li><li>Rude, toxic, or insulting language is prohibited.</li><li>Maintain the community's reputation inside and outside the game.</li></ul></div>
+      <div class="rule-card"><p class="rule-num">RULE 02</p><p class="rule-title">Uniform &amp; Identity</p><ul class="rule-body"><li>Wear the proper uniform for your division/rank while on duty.</li><li>Unauthorized or inappropriate accessories are prohibited.</li></ul></div>
+      <div class="rule-card"><p class="rule-num">RULE 03</p><p class="rule-title">Use of Weapons &amp; Vehicles</p><ul class="rule-body"><li>Random killing (RDM) or careless weapon usage is strictly prohibited.</li><li>Weapons only during training, superior orders, or emergencies.</li></ul></div>
+      <div class="rule-card"><p class="rule-num">RULE 04</p><p class="rule-title">Strict Prohibitions</p><ul class="rule-body"><li>Abuse of power</li><li>Team killing</li><li>Cheating / exploiting</li><li>Leaking community secrets</li><li>Claiming fake ranks</li></ul></div>
+      <div class="rule-card"><p class="rule-num">RULE 07</p><p class="rule-title">Rank System</p><ul class="rule-body"><li>Promotions based on discipline, activity, skill &amp; loyalty.</li><li>Ranks cannot be requested — earned through performance only.</li></ul></div>
+      <div class="rule-card"><p class="rule-num">RULE 08</p><p class="rule-title">Punishments / Sanctions</p><ul class="rule-body"><li>Warning</li><li>Additional training punishment</li><li>Rank demotion</li><li>Removal from community (Kick/Ban)</li></ul></div>
+      <div class="rule-card"><p class="rule-num">RULE 09</p><p class="rule-title">Communication</p><ul class="rule-body"><li>Use clear and formal communication while on duty.</li><li>Respect all members equally without discrimination.</li></ul></div>
+      <div class="rule-card"><p class="rule-num">RULE 10</p><p class="rule-title">Closing</p><ul class="rule-body"><li>All members must read and follow these rules.</li><li>Rules may change according to community needs.</li></ul></div>
+    </div>
+
+    <div class="ip-link-row">
+      <a href="https://discord.gg/5GsRSYY22V" target="_blank" class="ip-link-btn red">Join Discord</a>
+      <a href="#" onclick="closePage('rulesPage'); openEnlist(); return false;" class="ip-link-btn gold">Enlist Now</a>
+    </div>
+  </div>
+</div>
+
+<!-- ── PAGE: COMMAND ── -->
+<div class="info-overlay" id="commandPage">
+  <div class="info-page">
+    <div class="info-page-header">
+      <div>
+        <p>// HANIR / MABES TNI · Chain of Command</p>
+        <h2>Command</h2>
+      </div>
+      <button class="info-close" onclick="closePage('commandPage')">✕ Close</button>
+    </div>
+
+    <p style="font-size:0.9rem;color:var(--steel);line-height:1.75;margin-top:1.5rem;max-width:680px;">
+      HINAR operates a strict chain of command modelled on the real TNI. All orders flow through the proper hierarchy — respect your superiors and follow the chain at all times.
+    </p>
+
+    <div class="coc-list" style="margin-top:1.5rem;">
+      <div class="coc-tier top"><div class="tier-icon">👑</div><div><p class="tier-title">1. Founder / Panglima Tertinggi</p><p class="tier-name">@Akari-Aien IT,M.Si,M.Pdi.TELKOM</p></div></div>
+      <div class="coc-tier top"><div class="tier-icon">🏅</div><div><p class="tier-title">2. Wakil Panglima / Chief Vice General of Army</p><p class="tier-name">@COA || Luxx S.Pd. Gr.</p></div></div>
+      <div class="coc-div">🇮🇩 &nbsp; Presiden Indonesia &amp; Wakil Presiden / President of Indonesia</div>
+      <div class="coc-tier redl"><div class="tier-icon">🇮🇩</div><div><p class="tier-title">President [ R1 ]</p><p class="tier-name">@R1 || NWWFxPSG1</p></div></div>
+      <div class="coc-tier redl"><div class="tier-icon">🇮🇩</div><div><p class="tier-title">Vice President [ R2 ]</p><p class="tier-name">@Riz</p></div></div>
+      <div class="coc-div">🏛 &nbsp; 3. MABES TNI</div>
+      <div class="coc-tier"><div class="tier-icon">🏛</div><div><p class="tier-title">Menteri Pertahanan (Ministry of Defence)</p><p class="tier-name">@MoD || DeathCoz</p></div></div>
+      <div class="coc-tier"><div class="tier-icon">🏛</div><div><p class="tier-title">Kepala Staff Angkatan Darat (KASAD)</p><p class="tier-name">@「KASAD」Mufat1911</p></div></div>
+      <div class="coc-tier"><div class="tier-icon">🏛</div><div><p class="tier-title">Wakil Kepala Staff Angkatan Darat</p><p class="tier-name">@MoD || DeathCoz</p></div></div>
+      <div class="coc-tier"><div class="tier-icon">🏛</div><div><p class="tier-title">Management Staff Server / Security</p><p class="tier-name">@COA || Luxx S.Pd. Gr.</p></div></div>
+      <div class="coc-div">🛡 &nbsp; 4. Jenderal Inspektur TNI</div>
+      <div class="coc-tier"><div class="tier-icon">🛡</div><div><p class="tier-title">IRJEN TNI</p><p class="tier-name">@Akari-Aien IT,M.Si,M.Pdi.TELKOM</p></div></div>
+      <div class="coc-div">📋 &nbsp; 6. Kepala Staff Moderator / Leader Moderation</div>
+      <div class="coc-tier"><div class="tier-icon">📋</div><div><p class="tier-title">Moderation Staff</p><p class="tier-name">@MoD || DeathCoz</p></div></div>
+      <div class="coc-div">🚨 &nbsp; 7. Kepala Badan Keamanan Negara [HANIR]</div>
+      <div class="coc-tier"><div class="tier-icon">🚨</div><div><p class="tier-title">Kepala Keamanan Negara</p><p class="tier-name">@Akari-Aien IT,M.Si,M.Pdi.TELKOM</p></div></div>
+      <div class="coc-tier"><div class="tier-icon">🚨</div><div><p class="tier-title">Kepala Keamanan Komunitas serta Server</p><p class="tier-name">@COA || Luxx S.Pd. Gr.</p></div></div>
+      <div class="coc-tier"><div class="tier-icon">🚨</div><div><p class="tier-title">Kepala Badan Pasukan Siaga Darurat</p><p class="tier-sub">N/A — Incoming</p></div></div>
+    </div>
+
+    <div class="ip-link-row">
+      <a href="https://discord.gg/5GsRSYY22V" target="_blank" class="ip-link-btn red">Join Discord</a>
+      <a href="#" onclick="closePage('commandPage'); openEnlist(); return false;" class="ip-link-btn gold">Enlist Now</a>
+    </div>
+  </div>
+</div>
+
+
+<div class="info-overlay" id="divisionsPage">
+  <div class="info-page">
+    <div class="info-page-header">
+      <div>
+        <p>// Divisi TNI AD · Division Information</p>
+        <h2>Army Divisions</h2>
+      </div>
+      <button class="info-close" onclick="closePage('divisionsPage')">✕ Close</button>
+    </div>
+
+    <div class="ip-div-grid">
+
+      <div class="ip-div-card">
+        <p class="ip-div-tag">Special Forces</p>
+        <p class="ip-div-name">KOPASSUS</p>
+        <p class="ip-div-desc">Komando Pasukan Khusus — Indonesia's elite special operations force. Handles high-risk direct-action missions, hostage rescue, and deep reconnaissance. Selection is by invitation only after proven excellence in other divisions.</p>
+        <div style="margin-top:0.9rem;padding-top:0.9rem;border-top:1px solid rgba(212,160,23,0.15);">
+          <p style="font-family:'Share Tech Mono',monospace;font-size:0.58rem;letter-spacing:0.2em;color:var(--red);text-transform:uppercase;margin-bottom:0.25rem;">Panglima / Commander</p>
+          <p style="font-family:'Oswald',sans-serif;font-size:0.9rem;font-weight:600;color:var(--gold);">@Marczzz</p>
+        </div>
+        <span class="ip-div-status a">● Active</span>
+      </div>
+
+      <div class="ip-div-card">
+        <p class="ip-div-tag">Training Command</p>
+        <p class="ip-div-name">KODIKLAT</p>
+        <p class="ip-div-desc">Komando Pendidikan dan Latihan — The backbone of HINAR. Every new recruit passes through KODIKLAT first. Runs Basic Training, NCO courses, and Officer Candidate School. Open to all new members.</p>
+        <div style="margin-top:0.9rem;padding-top:0.9rem;border-top:1px solid rgba(212,160,23,0.15);">
+          <p style="font-family:'Share Tech Mono',monospace;font-size:0.58rem;letter-spacing:0.2em;color:var(--red);text-transform:uppercase;margin-bottom:0.25rem;">Panglima / Commander</p>
+          <p style="font-family:'Oswald',sans-serif;font-size:0.9rem;font-weight:600;color:var(--gold);">@PANGKODIKLAT || SULTHAN, SIK, SE</p>
+        </div>
+        <span class="ip-div-status a">● Active</span>
+      </div>
+
+      <div class="ip-div-card">
+        <p class="ip-div-tag">Strategic Reserve</p>
+        <p class="ip-div-name">KOSTRAD</p>
+        <p class="ip-div-desc">Komando Cadangan Strategis Angkatan Darat — The primary ground combat force. Handles large-scale offensives, base defence, and rapid deployment operations. Open after completing Basic Training.</p>
+        <div style="margin-top:0.9rem;padding-top:0.9rem;border-top:1px solid rgba(212,160,23,0.15);">
+          <p style="font-family:'Share Tech Mono',monospace;font-size:0.58rem;letter-spacing:0.2em;color:var(--red);text-transform:uppercase;margin-bottom:0.25rem;">Panglima / Commander</p>
+          <p style="font-family:'Oswald',sans-serif;font-size:0.9rem;font-weight:600;color:var(--gold);">@Akari-Aien IT,M.Si,M.Pdi.TELKOM</p>
+        </div>
+        <span class="ip-div-status a">● Active</span>
+      </div>
+
+      <div class="ip-div-card">
+        <p class="ip-div-tag">Military Police</p>
+        <p class="ip-div-name">POLISI MILITER</p>
+        <p class="ip-div-desc">Enforces military law and discipline across all divisions. Investigates misconduct, issues sanctions, and maintains order in-game. Selected from trusted, senior members with a clean record.</p>
+        <div style="margin-top:0.9rem;padding-top:0.9rem;border-top:1px solid rgba(212,160,23,0.15);">
+          <p style="font-family:'Share Tech Mono',monospace;font-size:0.58rem;letter-spacing:0.2em;color:var(--red);text-transform:uppercase;margin-bottom:0.25rem;">Komandan / Commander</p>
+          <p style="font-family:'Oswald',sans-serif;font-size:0.9rem;font-weight:600;color:var(--gold);">@[DANPUSPOMAD] Slow, spd.</p>
+        </div>
+        <span class="ip-div-status a">● Active</span>
+      </div>
+
+      <div class="ip-div-card">
+        <p class="ip-div-tag">Navy</p>
+        <p class="ip-div-name">ANGKATAN LAUT</p>
+        <p class="ip-div-desc">Naval forces — sea operations and maritime defence. Division structure and command are currently being planned. Watch Discord for the official launch announcement.</p>
+        <div style="margin-top:0.9rem;padding-top:0.9rem;border-top:1px solid rgba(212,160,23,0.15);">
+          <p style="font-family:'Share Tech Mono',monospace;font-size:0.58rem;letter-spacing:0.2em;color:var(--red);text-transform:uppercase;margin-bottom:0.25rem;">Komandan / Commander</p>
+          <p style="font-family:'Oswald',sans-serif;font-size:0.9rem;font-weight:600;color:var(--steel);">N/A — Incoming</p>
+        </div>
+        <span class="ip-div-status i">Incoming</span>
+      </div>
+
+      <div class="ip-div-card">
+        <p class="ip-div-tag">Air Forces</p>
+        <p class="ip-div-name">ANGKATAN UDARA</p>
+        <p class="ip-div-desc">Air superiority and aerial combat support. Currently in development as part of HINAR's expansion into a full tri-service military structure.</p>
+        <div style="margin-top:0.9rem;padding-top:0.9rem;border-top:1px solid rgba(212,160,23,0.15);">
+          <p style="font-family:'Share Tech Mono',monospace;font-size:0.58rem;letter-spacing:0.2em;color:var(--red);text-transform:uppercase;margin-bottom:0.25rem;">Komandan / Commander</p>
+          <p style="font-family:'Oswald',sans-serif;font-size:0.9rem;font-weight:600;color:var(--steel);">N/A — Incoming</p>
+        </div>
+        <span class="ip-div-status i">Incoming</span>
+      </div>
+
+      <div class="ip-div-card">
+        <p class="ip-div-tag">Secret Army</p>
+        <p class="ip-div-name">PASUKAN RAHASIA TNI</p>
+        <p class="ip-div-desc">Classified covert operations and intelligence unit. Details are restricted. Membership is highly selective and by command designation only.</p>
+        <div style="margin-top:0.9rem;padding-top:0.9rem;border-top:1px solid rgba(212,160,23,0.15);">
+          <p style="font-family:'Share Tech Mono',monospace;font-size:0.58rem;letter-spacing:0.2em;color:var(--red);text-transform:uppercase;margin-bottom:0.25rem;">Komandan / Commander</p>
+          <p style="font-family:'Oswald',sans-serif;font-size:0.9rem;font-weight:600;color:var(--steel);">N/A — Incoming</p>
+        </div>
+        <span class="ip-div-status i">Incoming</span>
+      </div>
+
+      <div class="ip-div-card">
+        <p class="ip-div-tag">Unit Division</p>
+        <p class="ip-div-name">KOMANDAN UNIT DIVISI</p>
+        <p class="ip-div-desc">Divisional command coordination — oversees inter-unit management and ensures all divisions operate in alignment with HINAR's command structure.</p>
+        <div style="margin-top:0.9rem;padding-top:0.9rem;border-top:1px solid rgba(212,160,23,0.15);">
+          <p style="font-family:'Share Tech Mono',monospace;font-size:0.58rem;letter-spacing:0.2em;color:var(--red);text-transform:uppercase;margin-bottom:0.25rem;">Komandan / Commander</p>
+          <p style="font-family:'Oswald',sans-serif;font-size:0.9rem;font-weight:600;color:var(--gold);">@Akari-Aien IT,M.Si,M.Pdi.TELKOM</p>
+          <p style="font-family:'Oswald',sans-serif;font-size:0.9rem;font-weight:600;color:var(--gold);margin-top:0.2rem;">@COA || Luxx S.Pd. Gr.</p>
+        </div>
+        <span class="ip-div-status a">● Active</span>
+      </div>
+
+    </div>
+
+    <div class="ip-note-box">
+      <strong>How to join a division:</strong> All new members must first complete Basic Training through KODIKLAT. After graduation, you may request assignment to an active division via the Discord server.
+    </div>
+
+    <div class="ip-link-row">
+      <a href="https://discord.gg/5GsRSYY22V" target="_blank" class="ip-link-btn red">Join Discord</a>
+      <a href="#" onclick="closePage('divisionsPage'); openEnlist(); return false;" class="ip-link-btn gold">Enlist Now</a>
+    </div>
+  </div>
+</div>
+
+<!-- ── PAGE 2: RANKS ── -->
+<div class="info-overlay" id="ranksPage">
+  <div class="info-page">
+    <div class="info-page-header">
+      <div>
+        <p>// Pangkat · Rank Information</p>
+        <h2>Rank System</h2>
+      </div>
+      <button class="info-close" onclick="closePage('ranksPage')">✕ Close</button>
+    </div>
+
+    <p style="font-size:0.9rem;color:var(--steel);line-height:1.75;margin-top:1.5rem;max-width:680px;">
+      HINAR uses an authentic TNI rank structure. Ranks are <strong style="color:var(--white)">never given on request</strong> — they are earned through discipline, activity, skill, and loyalty. Each division may have its own internal rank progression within this framework.
+    </p>
+
+    <p class="ip-section-label">// Tamtama · Enlisted</p>
+    <p class="ip-section-title">Enlisted Ranks</p>
+    <table class="ip-rank-table">
+      <tr><th>Code</th><th>Rank (ID)</th><th>Rank (EN)</th><th>Notes</th></tr>
+      <tr><td>PRT</td><td>Prajurit Dua</td><td>Private 2nd Class</td><td>Entry rank after Basic Training</td></tr>
+      <tr><td>PRC</td><td>Prajurit Satu</td><td>Private 1st Class</td><td>First promotion milestone</td></tr>
+      <tr><td>KPL</td><td>Kopral Dua</td><td>Corporal 2nd Class</td><td>—</td></tr>
+      <tr><td>KPS</td><td>Kopral Satu</td><td>Corporal 1st Class</td><td>—</td></tr>
+      <tr><td>KPK</td><td>Kopral Kepala</td><td>Corporal Chief</td><td>—</td></tr>
+    </table>
+
+    <p class="ip-section-label">// Bintara · Non-Commissioned Officers</p>
+    <p class="ip-section-title">NCO Ranks</p>
+    <table class="ip-rank-table">
+      <tr><th>Code</th><th>Rank (ID)</th><th>Rank (EN)</th><th>Notes</th></tr>
+      <tr><td>SRD</td><td>Sersan Dua</td><td>Sergeant 2nd Class</td><td>NCO entry — leadership roles begin</td></tr>
+      <tr><td>SRS</td><td>Sersan Satu</td><td>Sergeant 1st Class</td><td>—</td></tr>
+      <tr><td>SRK</td><td>Sersan Kepala</td><td>Sergeant Chief</td><td>—</td></tr>
+      <tr><td>SRM</td><td>Sersan Mayor</td><td>Sergeant Major</td><td>Senior NCO</td></tr>
+      <tr><td>PEM</td><td>Pembantu Letnan Dua</td><td>Warrant Officer 2</td><td>—</td></tr>
+      <tr><td>PES</td><td>Pembantu Letnan Satu</td><td>Warrant Officer 1</td><td>—</td></tr>
+    </table>
+
+    <p class="ip-section-label">// Perwira · Officers</p>
+    <p class="ip-section-title">Officer Ranks</p>
+    <table class="ip-rank-table">
+      <tr><th>Code</th><th>Rank (ID)</th><th>Rank (EN)</th><th>Notes</th></tr>
+      <tr><td>LTD</td><td>Letnan Dua</td><td>2nd Lieutenant</td><td>Junior officer — OCS graduate</td></tr>
+      <tr><td>LTS</td><td>Letnan Satu</td><td>1st Lieutenant</td><td>—</td></tr>
+      <tr><td>KPT</td><td>Kapten</td><td>Captain</td><td>Company/unit commander</td></tr>
+      <tr><td>MYR</td><td>Mayor</td><td>Major</td><td>—</td></tr>
+      <tr><td>LKL</td><td>Letnan Kolonel</td><td>Lt. Colonel</td><td>—</td></tr>
+      <tr><td>KOL</td><td>Kolonel</td><td>Colonel</td><td>Division commander level</td></tr>
+      <tr><td>BRJ</td><td>Brigadir Jenderal</td><td>Brigadier General</td><td>—</td></tr>
+      <tr><td>MJN</td><td>Mayor Jenderal</td><td>Major General</td><td>—</td></tr>
+      <tr><td>LJN</td><td>Letnan Jenderal</td><td>Lt. General</td><td>—</td></tr>
+      <tr><td>JDL</td><td>Jenderal</td><td>General</td><td>KASAD level</td></tr>
+      <tr><td>JBS</td><td>Jenderal Besar</td><td>General of the Army</td><td>Panglima / Founder level</td></tr>
+    </table>
+
+    <div class="ip-note-box" style="margin-top:2rem;">
+      <strong>Promotion Policy:</strong> Ranks are awarded by divisional commanders and senior staff based on performance, discipline, activity, and loyalty. You may never request a promotion — doing so may delay it. Consistent excellence is the only path upward.
+    </div>
+
+    <div class="ip-link-row">
+      <a href="https://discord.gg/5GsRSYY22V" target="_blank" class="ip-link-btn red">Join Discord</a>
+      <a href="#" onclick="closePage('ranksPage'); openEnlist(); return false;" class="ip-link-btn gold">Enlist Now</a>
+    </div>
+  </div>
+</div>
+
+<!-- ── PAGE 3: CONTACT ── -->
+<div class="info-overlay" id="contactPage">
+  <div class="info-page">
+    <div class="info-page-header">
+      <div>
+        <p>// Kontak · Contact &amp; Links</p>
+        <h2>Contact Us</h2>
+      </div>
+      <button class="info-close" onclick="closePage('contactPage')">✕ Close</button>
+    </div>
+
+    <p style="font-size:0.9rem;color:var(--steel);line-height:1.75;margin-top:1.5rem;max-width:680px;">
+      All official communication happens through our Discord server. For enlistment, rule questions, reports, or general inquiries — Discord is the place. Contact the relevant command staff directly via their handles below.
+    </p>
+
+    <p class="ip-section-label" style="margin-top:2rem;">// Official Links</p>
+    <div class="ip-link-row" style="margin-top:0.5rem;">
+      <a href="https://discord.gg/5GsRSYY22V" target="_blank" class="ip-link-btn red">Discord Server</a>
+      <a href="https://www.roblox.com/groups" target="_blank" class="ip-link-btn gold">Roblox Group</a>
+    </div>
+
+    <p class="ip-section-label">// Key Staff Contacts</p>
+    <p class="ip-section-title">Command Staff</p>
+    <div class="ip-contact-grid">
+
+      <div class="ip-contact-card">
+        <p class="ip-contact-role">Founder / Panglima Tertinggi</p>
+        <p class="ip-contact-name">Akari-Aien</p>
+        <p class="ip-contact-handle">@Akari-Aien IT,M.Si,M.Pdi.TELKOM</p>
+        <p class="ip-contact-note">Supreme commander. Contact via Discord for urgent matters only.</p>
+      </div>
+
+      <div class="ip-contact-card">
+        <p class="ip-contact-role">Wakil Panglima / Vice General</p>
+        <p class="ip-contact-name">Luxx</p>
+        <p class="ip-contact-handle">@COA || Luxx S.Pd. Gr.</p>
+        <p class="ip-contact-note">Chief of Staff. Primary contact for command decisions and staff matters.</p>
+      </div>
+
+      <div class="ip-contact-card">
+        <p class="ip-contact-role">Ministry of Defence / Moderation</p>
+        <p class="ip-contact-name">DeathCoz</p>
+        <p class="ip-contact-handle">@MoD || DeathCoz</p>
+        <p class="ip-contact-note">Contact for rule violations, moderation reports, and defence matters.</p>
+      </div>
+
+      <div class="ip-contact-card">
+        <p class="ip-contact-role">KASAD — Army Chief of Staff</p>
+        <p class="ip-contact-name">Mufat1911</p>
+        <p class="ip-contact-handle">@「KASAD」Mufat1911</p>
+        <p class="ip-contact-note">Oversees army operations and divisional command coordination.</p>
+      </div>
+
+      <div class="ip-contact-card">
+        <p class="ip-contact-role">KOPASSUS Commander</p>
+        <p class="ip-contact-name">Marczzz</p>
+        <p class="ip-contact-handle">@Marczzz</p>
+        <p class="ip-contact-note">Contact for KOPASSUS selection or special operations queries.</p>
+      </div>
+
+      <div class="ip-contact-card">
+        <p class="ip-contact-role">KODIKLAT Commander</p>
+        <p class="ip-contact-name">SULTHAN</p>
+        <p class="ip-contact-handle">@PANGKODIKLAT || SULTHAN</p>
+        <p class="ip-contact-note">Contact for Basic Training schedules and enlistment questions.</p>
+      </div>
+
+    </div>
+
+    <div class="ip-note-box">
+      <strong>New member?</strong> Don't DM command staff directly for basic questions. Join the Discord server, read the #rules and #faq channels first, then ask in the appropriate channel. Trainers and NCOs are available to help recruits.
+    </div>
+  </div>
+</div>
+
+<script>
+  function openPage(id) {
+    document.getElementById(id).classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closePage(id) {
+    document.getElementById(id).classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  // Close on Escape
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+      ['rulesPage','commandPage','divisionsPage','ranksPage','historyPage','faqPage','trainingPage','contactPage'].forEach(closePage);
+    }
+  });
+  // Close on clicking outside
+  ['rulesPage','commandPage','divisionsPage','ranksPage','historyPage','faqPage','trainingPage','contactPage'].forEach(function(id) {
+    document.getElementById(id).addEventListener('click', function(e) {
+      if (e.target === this) closePage(id);
+    });
+  });
+</script>
+
+</body>
+</html>
